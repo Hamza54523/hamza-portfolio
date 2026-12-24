@@ -1,0 +1,587 @@
+import { CSSProperties, MouseEvent, useEffect, useRef, useState } from "react";
+import {
+  ArrowUpRight,
+  ArrowRight,
+  Download,
+  Mail,
+  ExternalLink,
+  Image as ImageIcon,
+  Menu,
+  X,
+  GripVertical,
+} from "lucide-react";
+import {
+  Device,
+  Page,
+  Section,
+  Site,
+  Style,
+  Theme,
+  effectiveStyle,
+  resolveLink,
+  sitePath,
+} from "./model";
+export type Target = {
+  sectionId: string;
+  field?: "heading" | "image" | "body" | "item";
+  itemId?: string;
+};
+export const font = (f: Theme["fontFamily"]) =>
+  ({
+    Inter: "Inter, system-ui, sans-serif",
+    Georgia: "Georgia, serif",
+    Arial: "Arial, sans-serif",
+    Monospace: "ui-monospace, monospace",
+  })[f];
+const shadow = (s: Style["shadow"]) =>
+  s === "soft"
+    ? "0 12px 40px #00000013"
+    : s === "strong"
+      ? "0 18px 48px #00000030"
+      : s === "none"
+        ? "none"
+        : undefined;
+const align = (v: Style["align"]) =>
+  v === "start" ? "flex-start" : v === "end" ? "flex-end" : v;
+function sectionStyles(s: Style, urls: Record<string, string>): CSSProperties {
+  const bg = s.backgroundImage && urls[s.backgroundImage];
+  return {
+    color: s.textColor,
+    backgroundColor: s.background,
+    backgroundImage: bg
+      ? 'url("' + bg + '")'
+      : s.gradientEnd
+        ? "linear-gradient(135deg," +
+          (s.background || "var(--p-bg)") +
+          ", " +
+          s.gradientEnd +
+          ")"
+        : undefined,
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    padding: s.padding !== undefined ? s.padding + "px" : undefined,
+    marginBlock: s.margin,
+    borderRadius: s.radius,
+    borderWidth: s.borderWidth,
+    borderStyle: s.borderWidth ? "solid" : undefined,
+    borderColor: s.borderColor,
+    boxShadow: shadow(s.shadow),
+    opacity: s.opacity,
+    width: s.width ? s.width + "%" : undefined,
+    minHeight: s.minHeight,
+    fontFamily: s.fontFamily ? font(s.fontFamily) : undefined,
+    fontSize: s.fontSize,
+    lineHeight: s.lineHeight,
+    letterSpacing: s.letterSpacing,
+    textAlign: s.textAlign,
+    "--heading-size": s.headingSize ? s.headingSize + "px" : undefined,
+    "--heading-color": s.headingColor,
+    "--heading-weight": s.fontWeight,
+    "--section-gap": s.gap !== undefined ? s.gap + "px" : undefined,
+    "--inner-max": s.maxWidth ? s.maxWidth + "px" : undefined,
+    "--columns": s.columns,
+    "--items-display":
+      s.layout === "flex" ? "flex" : s.layout === "grid" ? "grid" : undefined,
+    "--items-align": align(s.align),
+    "--items-justify": align(s.justify as Style["align"]),
+    "--image-size": s.imageSize ? s.imageSize + "px" : undefined,
+    "--image-radius":
+      s.imageRadius !== undefined ? s.imageRadius + "%" : undefined,
+    "--image-fit": s.imageFit,
+  } as CSSProperties;
+}
+const split = (s: string) =>
+  s
+    .split(",")
+    .map((x) => x.trim())
+    .filter(Boolean);
+export function Portfolio({
+  site,
+  page,
+  urls,
+  device: forced,
+  selected,
+  onSelect,
+  onPage,
+  onDrop,
+  onDrag,
+  preview = false,
+}: {
+  site: Site;
+  page: Page;
+  urls: Record<string, string>;
+  device?: Device;
+  selected?: Target;
+  onSelect?: (t: Target) => void;
+  onPage?: (id: string) => void;
+  onDrop?: (sectionId: string) => void;
+  onDrag?: (id: string) => void;
+  preview?: boolean;
+}) {
+  const ref = useRef<HTMLDivElement>(null),
+    [auto, setAuto] = useState<Device>("desktop"),
+    [menu, setMenu] = useState(false);
+  useEffect(() => {
+    if (!ref.current || forced) return;
+    const observer = new ResizeObserver(([e]) =>
+      setAuto(
+        e.contentRect.width < 620
+          ? "mobile"
+          : e.contentRect.width < 920
+            ? "tablet"
+            : "desktop",
+      ),
+    );
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [forced]);
+  const device = forced || auto,
+    t = site.theme;
+  const css = {
+    "--p-primary": t.primary,
+    "--p-secondary": t.secondary,
+    "--p-bg": t.background,
+    "--p-surface": t.surface,
+    "--p-text": t.text,
+    "--p-muted": t.muted,
+    "--p-accent": t.accent,
+    "--p-radius": t.radius + "px",
+    "--p-space": t.spacing,
+    "--p-font": font(t.fontFamily),
+  } as CSSProperties;
+  const go = (p: Page, e: MouseEvent) => {
+    if (onPage) {
+      e.preventDefault();
+      onPage(p.id);
+      setMenu(false);
+    }
+  };
+  return (
+    <div
+      ref={ref}
+      className={
+        "portfolio device-" +
+        device +
+        " buttons-" +
+        t.buttonStyle +
+        (onSelect ? " editing" : "")
+      }
+      style={css}
+    >
+      <header className="p-header">
+        <a
+          className="p-brand"
+          href={sitePath()}
+          onClick={(e) =>
+            go(site.pages.find((p) => p.id === site.homepage)!, e)
+          }
+        >
+          <span className="p-mark">{site.brand.slice(0, 3)}</span>
+          <span>{site.title}</span>
+        </a>
+        <button
+          className="p-mobile-menu"
+          aria-label="Toggle navigation"
+          onClick={() => setMenu(!menu)}
+        >
+          {menu ? <X size={20} /> : <Menu size={20} />}
+        </button>
+        <nav className={menu ? "open" : ""} aria-label="Portfolio navigation">
+          {site.pages
+            .filter((p) => !p.hidden)
+            .map((p) => (
+              <a
+                className={p.id === page.id ? "active" : ""}
+                key={p.id}
+                href={sitePath(p.id === site.homepage ? "" : p.slug)}
+                onClick={(e) => go(p, e)}
+              >
+                {p.name}
+              </a>
+            ))}
+        </nav>
+      </header>
+      <main className="p-main">
+        {page.sections
+          .filter((s) => onSelect || !s.hidden)
+          .map((s) => {
+            const style = effectiveStyle(s, device),
+              c = s.content,
+              chosen = selected?.sectionId === s.id;
+            const hit =
+              (field: Target["field"], itemId?: string) => (e: MouseEvent) => {
+                if (onSelect) {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  onSelect({ sectionId: s.id, field, itemId });
+                }
+              };
+            const image = (
+              id: string,
+              alt: string,
+              field: Target["field"] = "image",
+              itemId?: string,
+            ) =>
+              id && urls[id] ? (
+                <img src={urls[id]} alt={alt} onClick={hit(field, itemId)} />
+              ) : (
+                <div className="p-image-empty" onClick={hit(field, itemId)}>
+                  <ImageIcon size={28} />
+                  <span>{id ? "Media unavailable" : "Select an image"}</span>
+                </div>
+              );
+            const action = (label: string, url: string, secondary = false) =>
+              label && url ? (
+                <a
+                  className={"p-btn " + (secondary ? "secondary" : "")}
+                  href={resolveLink(url, site)}
+                  onClick={(e) => {
+                    if (onSelect) {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      onSelect({ sectionId: s.id });
+                    } else if (onPage && url.startsWith("/")) {
+                      const p = site.pages.find((p) => p.slug === url.slice(1));
+                      if (p) {
+                        e.preventDefault();
+                        onPage(p.id);
+                      }
+                    }
+                  }}
+                >
+                  {label}
+                  {secondary ? (
+                    <ArrowUpRight size={15} />
+                  ) : (
+                    <ArrowRight size={16} />
+                  )}
+                </a>
+              ) : null;
+            const heading = () =>
+              c.title && <h2 onClick={hit("heading")}>{c.title}</h2>;
+            const top = () => (
+              <>
+                {c.eyebrow && <p className="p-kicker">{c.eyebrow}</p>}
+                {heading()}
+                {c.body && (
+                  <p className="p-body" onClick={hit("body")}>
+                    {c.body}
+                  </p>
+                )}
+              </>
+            );
+            const tags = (str: string) =>
+              str && (
+                <div className="p-tags">
+                  {split(str).map((v, i) => (
+                    <span key={i}>{v}</span>
+                  ))}
+                </div>
+              );
+            const links = (i: (typeof c.items)[number]) => (
+              <div className="p-card-links">
+                {i.href && (
+                  <a
+                    href={resolveLink(i.href, site)}
+                    onClick={hit("item", i.id)}
+                    target={onSelect ? undefined : "_blank"}
+                    rel="noreferrer"
+                  >
+                    View link <ArrowUpRight size={14} />
+                  </a>
+                )}
+                {i.demo && (
+                  <a
+                    href={resolveLink(i.demo, site)}
+                    onClick={hit("item", i.id)}
+                    target={onSelect ? undefined : "_blank"}
+                    rel="noreferrer"
+                  >
+                    Live demo <ExternalLink size={14} />
+                  </a>
+                )}
+              </div>
+            );
+            const items = () => (
+              <div className={"p-grid " + s.type + "-grid"}>
+                {c.items.map((i, idx) => (
+                  <article
+                    key={i.id}
+                    className="p-card"
+                    onClick={hit("item", i.id)}
+                  >
+                    {i.image && (
+                      <div className="p-card-image">
+                        {image(i.image, i.title, "item", i.id)}
+                      </div>
+                    )}
+                    {s.type === "projects" && !i.image && (
+                      <div className="p-project-number">
+                        <span>0{idx + 1}</span>
+                        <ArrowUpRight size={22} />
+                      </div>
+                    )}
+                    {i.subtitle && (
+                      <div className="p-card-sub">{i.subtitle}</div>
+                    )}
+                    {i.title && <h3>{i.title}</h3>}
+                    {i.body && <p>{i.body}</p>}
+                    {tags(i.tags)}
+                    {links(i)}
+                  </article>
+                ))}
+              </div>
+            );
+            let inner;
+            switch (s.type) {
+              case "hero":
+                inner = (
+                  <div
+                    className={
+                      "p-hero-grid image-" + (style.imagePosition || "right")
+                    }
+                  >
+                    <div className="p-hero-copy">
+                      {c.eyebrow && (
+                        <p className="p-kicker">
+                          <span className="p-status-dot" />
+                          {c.eyebrow}
+                        </p>
+                      )}
+                      <h1 onClick={hit("heading")}>{c.title}</h1>
+                      <p className="p-body" onClick={hit("body")}>
+                        {c.body}
+                      </p>
+                      <div className="p-actions">
+                        {action(c.buttonLabel, c.buttonHref)}
+                        {action(c.secondaryLabel, c.secondaryHref, true)}
+                      </div>
+                    </div>
+                    <div className="p-portrait">
+                      {image(c.image, c.title || "Profile")}
+                      <div className="p-portrait-line">
+                        <span>{site.title}</span>
+                        <span>Portfolio</span>
+                      </div>
+                    </div>
+                  </div>
+                );
+                break;
+              case "about":
+                inner = (
+                  <>
+                    {top()}
+                    {c.image && (
+                      <div className="p-standalone-image">
+                        {image(c.image, c.title)}
+                      </div>
+                    )}
+                    {c.items.length > 0 && items()}
+                  </>
+                );
+                break;
+              case "contact":
+                inner = (
+                  <div className="p-contact">
+                    <div>
+                      {top()}
+                      {c.buttonLabel && action(c.buttonLabel, c.buttonHref)}
+                    </div>
+                    <div className="p-contact-list">
+                      {c.items.map((i) => (
+                        <div
+                          className="p-contact-row"
+                          key={i.id}
+                          onClick={hit("item", i.id)}
+                        >
+                          <span>{i.title}</span>
+                          {i.href ? (
+                            <a
+                              href={resolveLink(i.href, site)}
+                              onClick={hit("item", i.id)}
+                            >
+                              {i.subtitle || i.href}
+                              <ArrowUpRight size={15} />
+                            </a>
+                          ) : (
+                            <strong>{i.subtitle || i.body}</strong>
+                          )}
+                        </div>
+                      ))}
+                      {c.items.some((i) => i.href.startsWith("mailto:")) && (
+                        <form
+                          className="p-email-form"
+                          onSubmit={(e) => {
+                            e.preventDefault();
+                            if (onSelect) return;
+                            const data = new FormData(e.currentTarget),
+                              recipient = c.items.find((i) =>
+                                i.href.startsWith("mailto:"),
+                              )!.href;
+                            location.href =
+                              recipient +
+                              "?subject=" +
+                              encodeURIComponent(String(data.get("subject"))) +
+                              "&body=" +
+                              encodeURIComponent(String(data.get("message")));
+                          }}
+                        >
+                          <label>
+                            Subject
+                            <input
+                              name="subject"
+                              required
+                              placeholder="What would you like to discuss?"
+                            />
+                          </label>
+                          <label>
+                            Message
+                            <textarea
+                              name="message"
+                              required
+                              rows={3}
+                              placeholder="Your message"
+                            />
+                          </label>
+                          <button className="p-btn" type="submit">
+                            <Mail size={16} /> Open email app
+                          </button>
+                          <small>
+                            Opens your email client; nothing is sent
+                            automatically.
+                          </small>
+                        </form>
+                      )}
+                    </div>
+                  </div>
+                );
+                break;
+              case "footer":
+                inner = (
+                  <div className="p-footer">
+                    {c.title && (
+                      <strong onClick={hit("heading")}>{c.title}</strong>
+                    )}
+                    {c.body && <span onClick={hit("body")}>{c.body}</span>}
+                    {c.items.length > 0 && items()}
+                  </div>
+                );
+                break;
+              case "resume":
+                inner = (
+                  <div className="p-resume">
+                    <div>{top()}</div>
+                    {c.file && urls[c.file] && (
+                      <a
+                        className="p-btn"
+                        href={urls[c.file]}
+                        download={
+                          site.assets.find((a) => a.id === c.file)?.name
+                        }
+                        onClick={hit("image")}
+                      >
+                        <Download size={17} />
+                        {c.buttonLabel || "Download CV"}
+                      </a>
+                    )}
+                  </div>
+                );
+                break;
+              case "image":
+                inner = (
+                  <>
+                    {top()}
+                    <div className="p-standalone-image">
+                      {image(c.image, c.title || "Image")}
+                    </div>
+                  </>
+                );
+                break;
+              case "button":
+                inner = (
+                  <>
+                    {top()}
+                    <div className="p-actions">
+                      {action(c.buttonLabel, c.buttonHref)}
+                    </div>
+                  </>
+                );
+                break;
+              case "divider":
+                inner = <hr className="p-divider" />;
+                break;
+              case "text":
+                inner = top();
+                break;
+              default:
+                inner = (
+                  <>
+                    {top()}
+                    {items()}
+                  </>
+                );
+            }
+            return (
+              <section
+                key={s.id}
+                id={onSelect ? undefined : s.id}
+                data-section-id={s.id}
+                data-section-type={s.type}
+                className={
+                  "p-section p-" +
+                  s.type +
+                  (chosen ? " selected" : "") +
+                  (s.hidden ? " is-hidden" : "")
+                }
+                style={sectionStyles(style, urls)}
+                onClick={
+                  onSelect ? () => onSelect({ sectionId: s.id }) : undefined
+                }
+                onDragOver={onDrop ? (e) => e.preventDefault() : undefined}
+                onDrop={
+                  onDrop
+                    ? (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        onDrop(s.id);
+                      }
+                    : undefined
+                }
+              >
+                {onSelect && chosen && (
+                  <div
+                    className="selection-tag"
+                    draggable
+                    onDragStart={(e) => {
+                      e.dataTransfer.setData("text/plain", s.id);
+                      onDrag?.(s.id);
+                    }}
+                  >
+                    <GripVertical size={13} />
+                    {s.name}
+                    {s.hidden ? " · Hidden" : ""}
+                  </div>
+                )}
+                <div className="p-inner">
+                  {inner}
+                  {onSelect && s.hidden && (
+                    <div className="hidden-indicator">
+                      Hidden from published site
+                    </div>
+                  )}
+                </div>
+              </section>
+            );
+          })}
+        {page.sections.length === 0 && (
+          <div className="p-empty">
+            {" "}
+            {preview
+              ? "This page has no sections."
+              : "This page is under construction."}{" "}
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}
