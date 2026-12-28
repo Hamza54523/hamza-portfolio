@@ -4,15 +4,15 @@
   "brand": "MHS",
   "homepage": "b431a085991645ee94645ee977318448",
   "theme": {
-    "primary": "#1A56A0",
-    "secondary": "#E8F0FC",
-    "background": "#FFFFFF",
+    "primary": "#1558A7",
+    "secondary": "#E7F0FC",
+    "background": "#F7F9FE",
     "surface": "#FFFFFF",
-    "text": "#14273E",
-    "muted": "#50647D",
-    "accent": "#87B4EE",
+    "text": "#10223D",
+    "muted": "#51627A",
+    "accent": "#51BDFF",
     "fontFamily": "Inter",
-    "radius": 14,
+    "radius": 16,
     "spacing": 1,
     "buttonStyle": "solid"
   },
@@ -80,19 +80,19 @@
           "name": "Hero",
           "hidden": false,
           "content": {
-            "eyebrow": "Hello, I'm",
+            "eyebrow": "Software engineering student",
             "title": "Malik Hamza Shahid",
-            "body": "Software Engineering student at Riphah International University. Interested in building web and mobile applications that solve real problems.",
+            "body": "I’m learning by building. Exploring web and mobile development, software testing and DevOps through hands-on coursework.",
             "image": "profile",
             "file": "",
-            "buttonLabel": "View my projects",
-            "buttonHref": "#projects",
+            "buttonLabel": "Explore my skills",
+            "buttonHref": "#skills",
             "secondaryLabel": "Get in touch",
             "secondaryHref": "#contact",
             "items": []
           },
           "style": {
-            "imageRadius": 50,
+            "imageRadius": 4,
             "imagePosition": "right"
           },
           "responsive": {
@@ -106,9 +106,9 @@
           "name": "About",
           "hidden": false,
           "content": {
-            "eyebrow": "My background",
-            "title": "About me",
-            "body": "I'm a Software Engineering student at Riphah International University, Islamabad (I-14 Campus). I enjoy turning ideas into practical applications, exploring new technologies, and working collaboratively on software projects.",
+            "eyebrow": "A little about me",
+            "title": "Curious by nature.\nPractical by choice.",
+            "body": "I’m Malik Hamza Shahid, a BS Software Engineering student at Riphah International University. I enjoy understanding how software works, turning concepts into applications, and testing what I build. I’m developing my skills one project and one challenge at a time.",
             "image": "",
             "file": "",
             "buttonLabel": "",
@@ -137,13 +137,70 @@
                 "href": "",
                 "demo": "",
                 "gallery": []
+              }
+            ]
+          },
+          "style": {},
+          "responsive": {
+            "tablet": {},
+            "mobile": {}
+          }
+        },
+        {
+          "id": "d4ff867c8d31412798af08876475a4fa",
+          "type": "skills",
+          "name": "Skills",
+          "hidden": false,
+          "content": {
+            "eyebrow": "Skills & ongoing learning",
+            "title": "My technical toolkit",
+            "body": "Tools and technologies I have explored through coursework and hands-on practice.",
+            "image": "",
+            "file": "",
+            "buttonLabel": "",
+            "buttonHref": "",
+            "secondaryLabel": "",
+            "secondaryHref": "",
+            "items": [
+              {
+                "id": "27b32b50855e4f2ab06cddaa76ec4b32",
+                "title": "Programming languages",
+                "subtitle": "",
+                "body": "",
+                "tags": "C++, Java, PHP, Dart, JavaScript",
+                "image": "",
+                "href": "",
+                "demo": "",
+                "gallery": []
               },
               {
-                "id": "b80a18dbdac7498b93388c8f8f68691a",
-                "title": "Location",
-                "subtitle": "Chakwal, Pakistan",
+                "id": "899259c28d82481096861690a2a0170f",
+                "title": "Web development",
+                "subtitle": "",
                 "body": "",
-                "tags": "",
+                "tags": "HTML, CSS, JavaScript, React, PHP, MySQL",
+                "image": "",
+                "href": "",
+                "demo": "",
+                "gallery": []
+              },
+              {
+                "id": "ad09806dedf943cdaa2be250de2d7feb",
+                "title": "Mobile development",
+                "subtitle": "",
+                "body": "",
+                "tags": "Flutter, Android Studio, Firebase, Dart",
+                "image": "",
+                "href": "",
+                "demo": "",
+                "gallery": []
+              },
+              {
+                "id": "d5693c497dc449cebb81c8d39ee332db",
+                "title": "Development & testing tools",
+                "subtitle": "",
+                "body": "",
+                "tags": "Git, GitHub, GitHub Actions, VS Code, Linux, Software testing",
                 "image": "",
                 "href": "",
                 "demo": "",
@@ -164,8 +221,8 @@
           "hidden": false,
           "content": {
             "eyebrow": "Education",
-            "title": "Education",
-            "body": "",
+            "title": "Learning the foundations",
+            "body": "Building a strong foundation in software engineering alongside practical development and testing.",
             "image": "",
             "file": "",
             "buttonLabel": "",
@@ -193,175 +250,14 @@
           }
         },
         {
-          "id": "d4ff867c8d31412798af08876475a4fa",
-          "type": "skills",
-          "name": "Skills",
-          "hidden": false,
-          "content": {
-            "eyebrow": "Technical toolkit",
-            "title": "Technical skills",
-            "body": "",
-            "image": "",
-            "file": "",
-            "buttonLabel": "",
-            "buttonHref": "",
-            "secondaryLabel": "",
-            "secondaryHref": "",
-            "items": [
-              {
-                "id": "27b32b50855e4f2ab06cddaa76ec4b32",
-                "title": "Programming languages",
-                "subtitle": "",
-                "body": "",
-                "tags": "C++, Java, PHP, Dart, JavaScript",
-                "image": "",
-                "href": "",
-                "demo": "",
-                "gallery": []
-              },
-              {
-                "id": "899259c28d82481096861690a2a0170f",
-                "title": "Web development",
-                "subtitle": "",
-                "body": "",
-                "tags": "HTML5, CSS3, JavaScript, PHP, MySQL",
-                "image": "",
-                "href": "",
-                "demo": "",
-                "gallery": []
-              },
-              {
-                "id": "ad09806dedf943cdaa2be250de2d7feb",
-                "title": "Mobile development",
-                "subtitle": "",
-                "body": "",
-                "tags": "Flutter, Android Studio, Firebase, Dart",
-                "image": "",
-                "href": "",
-                "demo": "",
-                "gallery": []
-              },
-              {
-                "id": "d5693c497dc449cebb81c8d39ee332db",
-                "title": "Tools & platforms",
-                "subtitle": "",
-                "body": "",
-                "tags": "Git, GitHub, VS Code, XAMPP, Linux",
-                "image": "",
-                "href": "",
-                "demo": "",
-                "gallery": []
-              }
-            ]
-          },
-          "style": {},
-          "responsive": {
-            "tablet": {},
-            "mobile": {}
-          }
-        },
-        {
-          "id": "922f0b17ae2d4585a41f9dfacea3d537",
-          "type": "projects",
-          "name": "Projects",
-          "hidden": false,
-          "content": {
-            "eyebrow": "Selected work",
-            "title": "Projects",
-            "body": "Selected full-stack, mobile and DevOps work. Open the screenshots to inspect tested local builds and the verified workflow run.",
-            "image": "",
-            "file": "",
-            "buttonLabel": "",
-            "buttonHref": "",
-            "secondaryLabel": "",
-            "secondaryHref": "",
-            "items": [
-              {
-                "id": "c023f86f2a15454eb6c8ffdfe3afa8bb",
-                "title": "CivSync: Civic Issue Reporting",
-                "subtitle": "Team project · Full-stack & DevOps",
-                "body": "Team-built civic reporting MVP with role-based dashboards, issue reporting, history and administration. The repository includes containerization and CI/CD. Screenshots are from a local demo using synthetic data.",
-                "tags": "React, TypeScript, Django, PostgreSQL, Docker, Kubernetes, GitHub Actions",
-                "image": "4fdbc7c9f0244d369e33ec64030c2a3a",
-                "gallery": [
-                  "5b28597539424f788b64c6973570f0c2",
-                  "ff4c2556f7704421be7b1d8d708735f3"
-                ],
-                "href": "https://github.com/Hamza54523/civsync-devops",
-                "demo": ""
-              },
-              {
-                "id": "44350dacbd8942b3a16aa1249f4ab195",
-                "title": "Student Management System",
-                "subtitle": "React project · Tested locally",
-                "body": "React application for managing student records, searching by name or roll number and calculating grades. Tested locally by adding a demo record; uses in-memory data.",
-                "tags": "React, JavaScript, CSS",
-                "image": "e4fa88337c6448d6885710a1119d30aa",
-                "gallery": [],
-                "href": "https://github.com/Hamza54523/student-management",
-                "demo": ""
-              },
-              {
-                "id": "1221247005a64a1dbc2c176c70ffb192",
-                "title": "GitHub Actions CI/CD Lab",
-                "subtitle": "DevOps coursework · Successful workflow runs",
-                "body": "DevOps coursework with manual and cron triggers, multi-OS and Python matrices, PostgreSQL service tests and a custom JavaScript action. The linked Module 7 run succeeded.",
-                "tags": "GitHub Actions, YAML, Python, PostgreSQL, JavaScript",
-                "image": "3a236302707547298a8adaa075976fcf",
-                "gallery": [],
-                "href": "https://github.com/Hamza54523/github-actions-course",
-                "demo": "https://github.com/Hamza54523/github-actions-course/actions/runs/39471029839"
-              },
-              {
-                "id": "3b543612c424404a962aa9d682dc9123",
-                "title": "FoodExpress: Food Ordering App",
-                "subtitle": "Mobile semester project · Source reviewed",
-                "body": "Flutter semester project for browsing food, managing a cart and placing orders, with Firebase authentication and admin screens.",
-                "tags": "Flutter, Dart, Firebase Auth, Cloud Firestore, Provider",
-                "image": "",
-                "gallery": [],
-                "href": "https://github.com/Hamza54523/food_ordering_app",
-                "demo": ""
-              },
-              {
-                "id": "04f71f646a5e407ab6c7ca7933902d22",
-                "title": "SmartTracker: Activity Tracking Prototype",
-                "subtitle": "Mobile prototype · Source reviewed",
-                "body": "Flutter activity tracker prototype with GPS and maps, photos, activity history and a REST API client. Source reviewed; device and API behavior not verified.",
-                "tags": "Flutter, Dart, Google Maps, Geolocator, Provider, REST",
-                "image": "",
-                "gallery": [],
-                "href": "https://github.com/Hamza54523/smart_tracker-app",
-                "demo": ""
-              },
-              {
-                "id": "8b9650c5a8ce4d898f1c1fab494812ea",
-                "title": "Property Hub",
-                "subtitle": "Existing portfolio project",
-                "body": "Property listing and management application with authentication, listing management and search/filter functionality.",
-                "tags": "PHP, HTML5, CSS3, MySQL",
-                "image": "",
-                "href": "",
-                "demo": "",
-                "gallery": []
-              }
-            ]
-          },
-          "style": {},
-          "responsive": {
-            "tablet": {},
-            "mobile": {}
-          }
-        },
-        {
           "id": "93db937fa1394f81adbb158fb50728f2",
           "type": "certifications",
           "name": "Certifications",
           "hidden": false,
           "content": {
-            "eyebrow": "Continuous learning",
-            "title": "Certifications",
-            "body": "",
+            "eyebrow": "Courses & certifications",
+            "title": "Always learning",
+            "body": "Selected courses and certificates across programming, systems and professional development.",
             "image": "",
             "file": "",
             "buttonLabel": "",
@@ -461,8 +357,8 @@
           "hidden": false,
           "content": {
             "eyebrow": "Resume",
-            "title": "Download my CV",
-            "body": "Learn more about my academic background, experience and projects in my CV.",
+            "title": "The details, in one place.",
+            "body": "Download my CV for a closer look at my academic background and experience.",
             "image": "",
             "file": "cv",
             "buttonLabel": "Download CV",
@@ -483,9 +379,9 @@
           "name": "Contact",
           "hidden": false,
           "content": {
-            "eyebrow": "Get in touch",
-            "title": "Get in touch",
-            "body": "Have a project, internship opportunity, or question? I would love to hear from you.",
+            "eyebrow": "Contact",
+            "title": "Let’s get in touch.",
+            "body": "Open to conversations about software, learning and potential opportunities. Reach out through email or LinkedIn.",
             "image": "",
             "file": "",
             "buttonLabel": "",
@@ -501,28 +397,6 @@
                 "tags": "",
                 "image": "",
                 "href": "mailto:hamzashahidmalik08@gmail.com",
-                "demo": "",
-                "gallery": []
-              },
-              {
-                "id": "231528fef9b044e998f99d4ce330e113",
-                "title": "Phone",
-                "subtitle": "03425432088",
-                "body": "",
-                "tags": "",
-                "image": "",
-                "href": "tel:03425432088",
-                "demo": "",
-                "gallery": []
-              },
-              {
-                "id": "6380516176284d308d2876d1130f5261",
-                "title": "Location",
-                "subtitle": "Chakwal, Pakistan",
-                "body": "",
-                "tags": "",
-                "image": "",
-                "href": "",
                 "demo": "",
                 "gallery": []
               },
@@ -557,6 +431,99 @@
           }
         },
         {
+          "id": "922f0b17ae2d4585a41f9dfacea3d537",
+          "type": "projects",
+          "name": "Projects",
+          "hidden": true,
+          "content": {
+            "eyebrow": "Selected work",
+            "title": "Projects",
+            "body": "Selected full-stack, mobile and DevOps work. Open the screenshots to inspect tested local builds and the verified workflow run.",
+            "image": "",
+            "file": "",
+            "buttonLabel": "",
+            "buttonHref": "",
+            "secondaryLabel": "",
+            "secondaryHref": "",
+            "items": [
+              {
+                "id": "c023f86f2a15454eb6c8ffdfe3afa8bb",
+                "title": "CivSync: Civic Issue Reporting",
+                "subtitle": "Team project · Full-stack & DevOps",
+                "body": "Team-built civic reporting MVP with role-based dashboards, issue reporting, history and administration. The repository includes containerization and CI/CD. Screenshots are from a local demo using synthetic data.",
+                "tags": "React, TypeScript, Django, PostgreSQL, Docker, Kubernetes, GitHub Actions",
+                "image": "4fdbc7c9f0244d369e33ec64030c2a3a",
+                "gallery": [
+                  "5b28597539424f788b64c6973570f0c2",
+                  "ff4c2556f7704421be7b1d8d708735f3"
+                ],
+                "href": "https://github.com/Hamza54523/civsync-devops",
+                "demo": ""
+              },
+              {
+                "id": "44350dacbd8942b3a16aa1249f4ab195",
+                "title": "Student Management System",
+                "subtitle": "React project · Tested locally",
+                "body": "React application for managing student records, searching by name or roll number and calculating grades. Tested locally by adding a demo record; uses in-memory data.",
+                "tags": "React, JavaScript, CSS",
+                "image": "e4fa88337c6448d6885710a1119d30aa",
+                "gallery": [],
+                "href": "https://github.com/Hamza54523/student-management",
+                "demo": ""
+              },
+              {
+                "id": "1221247005a64a1dbc2c176c70ffb192",
+                "title": "GitHub Actions CI/CD Lab",
+                "subtitle": "DevOps coursework · Successful workflow runs",
+                "body": "DevOps coursework with manual and cron triggers, multi-OS and Python matrices, PostgreSQL service tests and a custom JavaScript action. The linked Module 7 run succeeded.",
+                "tags": "GitHub Actions, YAML, Python, PostgreSQL, JavaScript",
+                "image": "3a236302707547298a8adaa075976fcf",
+                "gallery": [],
+                "href": "https://github.com/Hamza54523/github-actions-course",
+                "demo": "https://github.com/Hamza54523/github-actions-course/actions/runs/39471029839"
+              },
+              {
+                "id": "3b543612c424404a962aa9d682dc9123",
+                "title": "FoodExpress: Food Ordering App",
+                "subtitle": "Mobile semester project · Source reviewed",
+                "body": "Flutter semester project for browsing food, managing a cart and placing orders, with Firebase authentication and admin screens.",
+                "tags": "Flutter, Dart, Firebase Auth, Cloud Firestore, Provider",
+                "image": "",
+                "gallery": [],
+                "href": "https://github.com/Hamza54523/food_ordering_app",
+                "demo": ""
+              },
+              {
+                "id": "04f71f646a5e407ab6c7ca7933902d22",
+                "title": "SmartTracker: Activity Tracking Prototype",
+                "subtitle": "Mobile prototype · Source reviewed",
+                "body": "Flutter activity tracker prototype with GPS and maps, photos, activity history and a REST API client. Source reviewed; device and API behavior not verified.",
+                "tags": "Flutter, Dart, Google Maps, Geolocator, Provider, REST",
+                "image": "",
+                "gallery": [],
+                "href": "https://github.com/Hamza54523/smart_tracker-app",
+                "demo": ""
+              },
+              {
+                "id": "8b9650c5a8ce4d898f1c1fab494812ea",
+                "title": "Property Hub",
+                "subtitle": "Existing portfolio project",
+                "body": "Property listing and management application with authentication, listing management and search/filter functionality.",
+                "tags": "PHP, HTML5, CSS3, MySQL",
+                "image": "",
+                "href": "",
+                "demo": "",
+                "gallery": []
+              }
+            ]
+          },
+          "style": {},
+          "responsive": {
+            "tablet": {},
+            "mobile": {}
+          }
+        },
+        {
           "id": "5a216c76bf52440dbccae7ca5f0d58f9",
           "type": "footer",
           "name": "Footer",
@@ -564,7 +531,7 @@
           "content": {
             "eyebrow": "",
             "title": "Malik Hamza Shahid",
-            "body": "Software Engineering portfolio",
+            "body": "Software engineering · Learning by building",
             "image": "",
             "file": "",
             "buttonLabel": "",

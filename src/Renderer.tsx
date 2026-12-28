@@ -1,4 +1,5 @@
 import { CSSProperties, MouseEvent, useEffect, useRef, useState } from "react";
+import PortfolioAssistant from "./PortfolioAssistant";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -9,7 +10,7 @@ import {
   Menu,
   X,
   GripVertical,
-  Smartphone, Building2, Code2,
+  Smartphone, Building2, Code2, Sun, Moon, Terminal, GitBranch, Layers, GraduationCap, Award, Monitor, ChevronDown,
 } from "lucide-react";
 import {
   Device,
@@ -122,6 +123,33 @@ export function Portfolio({
   const ref = useRef<HTMLDivElement>(null),
     [auto, setAuto] = useState<Device>("desktop"),
     [menu, setMenu] = useState(false);
+  const [scheme,setScheme]=useState<"dark"|"light">(()=>{
+    if(preview||onSelect)return "dark";
+    try{return localStorage.getItem("mhs-color-mode")==="light"?"light":"dark"}catch{return "dark"}
+  });
+  const [scrollProgress,setScrollProgress]=useState(0);
+  const [motion,setMotion]=useState(()=>!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const publicMode=!preview&&!onSelect;
+  useEffect(()=>{
+    if(!publicMode)return;
+    const m=window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onChange=()=>setMotion(!m.matches);
+    m.addEventListener("change",onChange);return()=>m.removeEventListener("change",onChange);
+  },[publicMode]);
+  useEffect(()=>{
+    if(!publicMode)return;
+    const update=()=>{const h=document.documentElement.scrollHeight-innerHeight;setScrollProgress(h>0?Math.max(0,Math.min(100,scrollY/h*100)):0)};
+    update();window.addEventListener("scroll",update,{passive:true});window.addEventListener("resize",update);return()=>{window.removeEventListener("scroll",update);window.removeEventListener("resize",update)};
+  },[publicMode]);
+  useEffect(()=>{
+    if(!publicMode||!motion||!ref.current)return;
+    const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("signal-revealed");observer.unobserve(e.target)}}),{threshold:.12});
+    const sections=Array.from(ref.current.querySelectorAll(".p-section:not(.p-hero)"));
+    sections.forEach(e=>{if(e.getBoundingClientRect().top>window.innerHeight)e.classList.add("signal-pending");else e.classList.add("signal-revealed");observer.observe(e)});
+    return()=>{observer.disconnect();sections.forEach(e=>e.classList.remove("signal-pending","signal-revealed"))};
+  },[publicMode,motion,page.id]);
+  const changeScheme=()=>{const next=scheme==="dark"?"light":"dark";setScheme(next);if(publicMode)try{localStorage.setItem("mhs-color-mode",next)}catch{}};
+
   useEffect(() => {
     if (!ref.current || forced) return;
     const observer = new ResizeObserver(([e]) =>
@@ -138,14 +166,16 @@ export function Portfolio({
   }, [forced]);
   const device = forced || auto,
     t = site.theme;
+  const dark=scheme==="dark";
+  const visual=dark?{primary:"color-mix(in srgb, "+t.primary+" 40%, #9adfff)",secondary:"#132a43",background:"#081321",surface:"#101f30",text:"#EDF5FF",muted:"#A7B8CD",accent:t.accent}:t;
   const css = {
-    "--p-primary": t.primary,
-    "--p-secondary": t.secondary,
-    "--p-bg": t.background,
-    "--p-surface": t.surface,
-    "--p-text": t.text,
-    "--p-muted": t.muted,
-    "--p-accent": t.accent,
+    "--p-primary": visual.primary,
+    "--p-secondary": visual.secondary,
+    "--p-bg": visual.background,
+    "--p-surface": visual.surface,
+    "--p-text": visual.text,
+    "--p-muted": visual.muted,
+    "--p-accent": visual.accent,
     "--p-radius": t.radius + "px",
     "--p-space": t.spacing,
     "--p-font": font(t.fontFamily),
@@ -164,7 +194,7 @@ export function Portfolio({
     <div
       ref={ref}
       className={
-        "portfolio device-" +
+        "portfolio signal-portfolio signal-"+scheme+(publicMode?" signal-public":"")+(motion&&publicMode?" signal-motion":"")+" device-" +
         device +
         " buttons-" +
         t.buttonStyle +
@@ -172,6 +202,7 @@ export function Portfolio({
       }
       style={css}
     >
+      {publicMode&&<div className="signal-scroll-progress" style={{width:scrollProgress+"%"}} aria-hidden="true"/>}
       <header className="p-header">
         <a
           className="p-brand"
@@ -183,13 +214,14 @@ export function Portfolio({
           <span className="p-mark">{site.brand.slice(0, 3)}</span>
           <span>{site.title}</span>
         </a>
+        <div className="signal-header-actions"><button className="signal-theme-toggle" aria-label={dark?"Switch to light mode":"Switch to dark mode"} title={dark?"Switch to light mode":"Switch to dark mode"} onClick={changeScheme}>{dark?<Sun size={19}/>:<Moon size={18}/>}<span>{dark?"Light":"Dark"}</span></button>
         <button
           className="p-mobile-menu"
           aria-label="Toggle navigation"
           onClick={() => setMenu(!menu)}
         >
           {menu ? <X size={20} /> : <Menu size={20} />}
-        </button>
+        </button></div>
         <nav className={menu ? "open" : ""} aria-label="Portfolio navigation">
           {visible.filter((s) => navKinds.includes(s.type)).map((s) => (
             <a key={s.id} href={"#" + anchor(s)} onClick={(e) => {
@@ -322,6 +354,9 @@ export function Portfolio({
                         <span className="p-project-index">{String(idx+1).padStart(2,"0")}</span>
                       </div>
                     )}
+                    {s.type==="skills"&&<div className="signal-skill-icon">{idx===0?<Terminal size={23}/>:idx===1?<Monitor size={23}/>:idx===2?<Smartphone size={23}/>:<GitBranch size={23}/>}</div>}
+                    {s.type==="certifications"&&<div className="signal-cert-icon"><Award size={21}/></div>}
+                    {s.type==="education"&&<div className="signal-skill-icon"><GraduationCap size={24}/></div>}
                     {i.subtitle && (
                       <div className="p-card-sub">{i.subtitle}</div>
                     )}
@@ -344,9 +379,9 @@ export function Portfolio({
                     }
                   >
                     <div className="p-hero-copy">
+                      <div className="signal-hero-label"><span>{site.brand.toUpperCase()}</span><span>PERSONAL PORTFOLIO</span></div>
                       {c.eyebrow && (
                         <p className="p-kicker">
-                          <span className="p-status-dot" />
                           {c.eyebrow}
                         </p>
                       )}
@@ -358,25 +393,32 @@ export function Portfolio({
                         {action(c.buttonLabel, c.buttonHref)}
                         {action(c.secondaryLabel, c.secondaryHref, true)}
                       </div>
+                      {page.sections.some(x=>x.type==="skills"&&!x.hidden)&&<div className="signal-focus-row"><span>CURRENT FOCUS</span><div>{page.sections.find(x=>x.type==="skills"&&!x.hidden)!.content.items.slice(1,4).map(x=><span key={x.id}>{x.title==="Development & testing tools"?"DevOps & testing":x.title}</span>)}</div></div>}
                     </div>
                     <div className="p-portrait">
-                      {image(c.image, c.title || "Profile")}
-
+                      <div className="signal-portrait-frame">
+                        <div className="signal-portrait-top"><span><Terminal size={15}/> {site.brand.toLowerCase()}.profile</span><span className="signal-portrait-dots" aria-hidden="true"><i/><i/><i/></span></div>
+                        <div className="signal-portrait-image">{image(c.image, c.title || "Profile")}</div>
+                        <div className="signal-portrait-caption"><div><strong>{c.title}</strong><span>{c.eyebrow}</span></div><div className="signal-profile-mark">{site.brand.slice(0,3).toUpperCase()}</div></div>
+                      </div>
+                      <div className="signal-orbit one" aria-hidden="true"/><div className="signal-orbit two" aria-hidden="true"/>
                     </div>
                   </div>
                 );
                 break;
               case "about":
                 inner = (
-                  <>
-                    {top()}
+                  <div className="signal-about-layout">
+                    <div>{top()}</div>
+                    <div className="signal-about-details">
                     {c.image && (
                       <div className="p-standalone-image">
                         {image(c.image, c.title)}
                       </div>
                     )}
                     {c.items.length > 0 && items()}
-                  </>
+                    </div>
+                  </div>
                 );
                 break;
               case "contact":
@@ -581,6 +623,7 @@ export function Portfolio({
           </div>
         )}
       </main>
+      {publicMode&&<PortfolioAssistant site={site} page={page} urls={urls}/>}
     </div>
   );
 }
