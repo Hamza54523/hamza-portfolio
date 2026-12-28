@@ -22,8 +22,9 @@ function Public({ site }: { site: Site }) {
   const page = route ? existing || (legacy ? home : undefined) : home;
   useEffect(() => {
     if (!existing && legacy && home) {
-      history.replaceState(null, "", sitePath() + "#" + route);
-      requestAnimationFrame(() => document.getElementById(route)?.scrollIntoView());
+      const visible = home.sections.some(s=>s.type===route&&!s.hidden);
+      history.replaceState(null, "", sitePath() + (visible?"#"+route:""));
+      if(visible) requestAnimationFrame(() => document.getElementById(route)?.scrollIntoView());
     } else if (location.hash) {
       const id=location.hash.slice(1);
       requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView());
@@ -90,3 +91,5 @@ createRoot(document.getElementById("root")!).render(
     <App />
   </React.StrictMode>,
 );
+
+import "./signal.css";

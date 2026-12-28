@@ -90,3 +90,6 @@ Open the /hamza-portfolio/ path and /hamza-portfolio/admin/. The build creates r
 React 19, TypeScript, Vite, Zod, JSZip and Lucide icons. Content is stored in public/content.json and validated. Draft metadata stays in localStorage; uploaded media stays in IndexedDB. JSON backups include media. Image and PDF uploads are validated, with a 6 MB per-file limit and 30 MB total active media limit. There is no arbitrary HTML or script editing. The public contact form opens an email application; it does not automatically send email.
 
 Playwright tests cover public navigation, admin editing/preview/persistence/isolation, image upload/gallery, ZIP and backup, URL validation, responsive navigation and the optional advanced editor.
+
+## Signal Studio preview
+This revision introduces a unique animated visual theme, dark/light toggle, and an optional portfolio assistant. The Projects section is hidden by default but its contents remain editable in the admin dashboard. Hidden sections are not private storage. The default guide answers from visible portfolio content; a browser-native language model can optionally be enabled where supported. It requires a compatible device/browser and may require a large model download. No API key is exposed or required. See DESIGN_NOTES.md for content suggestions, AI limitations and privacy details.

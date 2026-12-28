@@ -4,11 +4,11 @@ import { readFile } from "node:fs/promises";
 test("public portfolio contains single-page navigation and assets",async({page})=>{
  await page.goto("/");
  await expect(page.getByRole("heading",{name:"Malik Hamza Shahid"})).toBeVisible();
- for(const id of ["about","education","skills","projects","certifications","resume","contact"])await expect(page.locator("#"+id)).toHaveCount(1);
+ for(const id of ["about","education","skills","certifications","resume","contact"])await expect(page.locator("#"+id)).toHaveCount(1);
  await expect(page.locator(".p-portrait img")).toBeVisible();
  expect(await page.locator(".p-portrait img").evaluate((i:HTMLImageElement)=>i.naturalWidth)).toBeGreaterThan(0);
- await page.getByRole("navigation",{name:"Portfolio navigation"}).getByRole("link",{name:"Projects"}).click();
- await expect(page).toHaveURL(/#projects$/);
+ await page.getByRole("navigation",{name:"Portfolio navigation"}).getByRole("link",{name:"Skills"}).click();
+ await expect(page).toHaveURL(/#skills$/);
  await expect(page.locator("a[download]")).toHaveCount(1);
 });
 test("dashboard editing, persistence and draft isolation",async({page})=>{
@@ -77,8 +77,8 @@ test("mobile menu and admin navigation fit the viewport",async({page})=>{
  await page.goto("/");
  await expect(page.getByRole("button",{name:"Toggle navigation"})).toBeVisible();
  await page.getByRole("button",{name:"Toggle navigation"}).click();
- await page.getByRole("navigation",{name:"Portfolio navigation"}).getByRole("link",{name:"Projects"}).click();
- await expect(page).toHaveURL(/#projects$/);
+ await page.getByRole("navigation",{name:"Portfolio navigation"}).getByRole("link",{name:"Skills"}).click();
+ await expect(page).toHaveURL(/#skills$/);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
  await page.goto("/admin/");
  await page.getByRole("button",{name:"Open menu"}).click();
@@ -94,4 +94,60 @@ test("advanced editor remains optional",async({page})=>{
  await expect(page.getByText("Portfolio Studio",{exact:true})).toBeVisible();
  await page.getByRole("link",{name:"Back to dashboard"}).click();
  await expect(page.getByRole("heading",{name:"Welcome, Malik"})).toBeVisible();
+});
+
+test("dark/light theme persists and hidden projects remain excluded",async({page})=>{
+ await page.goto("/");
+ await expect(page.locator(".signal-portfolio")).toHaveClass(/signal-dark/);
+ await expect(page.locator("#projects")).toHaveCount(0);
+ await expect(page.getByRole("navigation",{name:"Portfolio navigation"}).getByRole("link",{name:"Projects",exact:true})).toHaveCount(0);
+ await page.getByRole("button",{name:"Switch to light mode"}).click();
+ await expect(page.locator(".signal-portfolio")).toHaveClass(/signal-light/);
+ await page.reload();
+ await expect(page.locator(".signal-portfolio")).toHaveClass(/signal-light/);
+ await page.getByRole("button",{name:"Switch to dark mode"}).click();
+ await expect(page.locator(".signal-portfolio")).toHaveClass(/signal-dark/);
+});
+test("portfolio guide uses public data only and closes on escape",async({page})=>{
+ await page.goto("/");
+ await page.getByRole("button",{name:"Open portfolio assistant"}).click();
+ await page.getByRole("button",{name:"What are his skills?"}).click();
+ await expect(page.getByRole("dialog",{name:"Portfolio assistant"})).toContainText("GitHub Actions");
+ await page.getByRole("textbox",{name:"Ask a question"}).fill("What projects has he deployed?");
+ await page.getByRole("button",{name:"Send question"}).click();
+ await expect(page.getByRole("dialog",{name:"Portfolio assistant"})).toContainText("Finished projects are not currently showcased");
+ await page.getByRole("textbox",{name:"Ask a question"}).fill("What is his private phone number?");
+ await page.getByRole("button",{name:"Send question"}).click();
+ await expect(page.getByRole("dialog",{name:"Portfolio assistant"})).toContainText("don't have private information");
+ await page.getByRole("textbox",{name:"Ask a question"}).press("Escape");
+ await expect(page.getByRole("dialog",{name:"Portfolio assistant"})).toHaveCount(0);
+});
+test("reduced motion is respected and local guide works on mobile",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.emulateMedia({reducedMotion:"reduce"});
+ await page.goto("/");
+ await expect(page.locator(".signal-portfolio")).not.toHaveClass(/signal-motion/);
+ await page.getByRole("button",{name:"Open portfolio assistant"}).click();
+ await page.getByRole("button",{name:"Where does he study?"}).click();
+ await expect(page.getByRole("dialog",{name:"Portfolio assistant"})).toContainText("Riphah International University");
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+});
+test("on-device AI adapter runs with prompt API available, without server calls",async({page})=>{
+ await page.addInitScript(()=>{
+  Object.defineProperty(window,"LanguageModel",{configurable:true,value:{
+    availability:async()=> "available",
+    create:async()=>({prompt:async(input:string)=> {
+     const {verifiedPortfolioAnswer}=JSON.parse(input);
+     return "AI reformulation: "+verifiedPortfolioAnswer;
+    },destroy:()=>{}})
+  }});
+ });
+ await page.goto("/");
+ await page.getByRole("button",{name:"Open portfolio assistant"}).click();
+ await page.getByRole("button",{name:"Enable on-device AI"}).click();
+ await expect(page.getByText("On-device AI is ready.",{exact:false})).toBeVisible();
+ await page.getByRole("button",{name:"Who is Hamza?"}).click();
+ await expect(page.getByText("AI reformulation:",{exact:false})).toBeVisible();
+ await expect(page.getByRole("dialog",{name:"Portfolio assistant"})).toContainText("Riphah International University");
+ await page.getByRole("button",{name:"Use basic guide instead"}).click();
 });
