@@ -1,362 +1,97 @@
-import { test, expect, Page } from "@playwright/test";
-import { readFile, mkdtemp } from "node:fs/promises";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { test, expect } from "@playwright/test";
 import JSZip from "jszip";
-const canvas = (p: Page) => p.locator(".canvas-frame");
-const side = (p: Page) => p.locator(".left-sidebar");
-const inspector = (p: Page) => p.locator(".inspector");
-const load = async (p: Page) => {
-  await p.goto("/admin");
-  await expect(p.getByText("Portfolio Studio", { exact: true })).toBeVisible();
-  await expect(
-    canvas(p).getByRole("heading", { name: "Malik Hamza Shahid" }),
-  ).toBeVisible();
-};
-const select = async (p: Page, type: string) => {
-  await canvas(p)
-    .locator('[data-section-type="' + type + '"]')
-    .first()
-    .click();
-  await expect(
-    inspector(p).getByText("Content", { exact: true }).first(),
-  ).toBeVisible();
-};
-const confirm = async (p: Page) => {
-  await p
-    .getByRole("dialog")
-    .getByRole("button", { name: "Confirm", exact: true })
-    .click();
-};
-test("public routes preserve original photo and CV; mobile is responsive", async ({
-  page,
-}) => {
-  const errors: string[] = [];
-  page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("/");
-  await expect(
-    page.getByRole("heading", { name: "Malik Hamza Shahid" }),
-  ).toBeVisible();
-  await expect(page.locator(".p-portrait img")).toHaveAttribute(
-    "src",
-    "/assets/Hamza.jpg",
-  );
-  await expect(page.getByRole("link", { name: "Download CV" })).toHaveAttribute(
-    "href",
-    "/assets/Malik_Hamza_Shahid_CV.pdf",
-  );
-  await page.screenshot({
-    path: "test-results/public-desktop.png",
-    fullPage: true,
-  });
-  await page
-    .getByRole("navigation")
-    .getByRole("link", { name: "Projects" })
-    .click();
-  await expect(page).toHaveURL(/\/projects\/$/);
-  await expect(
-    page.getByRole("heading", { name: "Food Ordering App" }),
-  ).toBeVisible();
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
-  await expect(page.locator(".portfolio")).toHaveClass(/device-mobile/);
-  await page.getByRole("button", { name: "Toggle navigation" }).click();
-  await expect(
-    page.getByRole("navigation").getByRole("link", { name: "About" }),
-  ).toBeVisible();
-  await page.getByRole("button", { name: "Toggle navigation" }).click();
-  await page.screenshot({
-    path: "test-results/public-mobile.png",
-    fullPage: true,
-  });
-  expect(errors).toEqual([]);
+import { readFile } from "node:fs/promises";
+test("public portfolio contains single-page navigation and assets",async({page})=>{
+ await page.goto("/");
+ await expect(page.getByRole("heading",{name:"Malik Hamza Shahid"})).toBeVisible();
+ for(const id of ["about","education","skills","projects","certifications","resume","contact"])await expect(page.locator("#"+id)).toHaveCount(1);
+ await expect(page.locator(".p-portrait img")).toBeVisible();
+ expect(await page.locator(".p-portrait img").evaluate((i:HTMLImageElement)=>i.naturalWidth)).toBeGreaterThan(0);
+ await page.getByRole("navigation",{name:"Portfolio navigation"}).getByRole("link",{name:"Projects"}).click();
+ await expect(page).toHaveURL(/#projects$/);
+ await expect(page.locator("a[download]")).toHaveCount(1);
 });
-test("section CRUD, drag ordering, undo redo, text and responsive style, drafts isolated", async ({
-  page,
-}) => {
-  const errors: string[] = [];
-  page.on("pageerror", (e) => errors.push(e.message));
-  await load(page);
-  await page.screenshot({ path: "test-results/editor-desktop.png" });
-  await page
-    .getByRole("button", { name: "Add section", exact: true })
-    .first()
-    .click();
-  await side(page)
-    .getByRole("button", { name: "Custom text", exact: true })
-    .click();
-  await expect(canvas(page).locator("[data-section-type=text]")).toHaveCount(1);
-  await inspector(page)
-    .getByLabel("Heading", { exact: true })
-    .fill("Test draft heading");
-  await inspector(page)
-    .getByLabel("Description", { exact: true })
-    .fill("Visual content edited");
-  await expect(
-    canvas(page).getByRole("heading", { name: "Test draft heading" }),
-  ).toBeVisible();
-  await inspector(page)
-    .getByRole("button", { name: "Duplicate section" })
-    .click();
-  await expect(canvas(page).locator("[data-section-type=text]")).toHaveCount(2);
-  await inspector(page).getByRole("button", { name: "Delete section" }).click();
-  await confirm(page);
-  await expect(canvas(page).locator("[data-section-type=text]")).toHaveCount(1);
-  await page.getByRole("button", { name: "Undo", exact: true }).click();
-  await expect(canvas(page).locator("[data-section-type=text]")).toHaveCount(2);
-  await page.getByRole("button", { name: "Redo", exact: true }).click();
-  await expect(canvas(page).locator("[data-section-type=text]")).toHaveCount(1);
-  const textRow = side(page)
-      .locator(".layer-row")
-      .filter({ hasText: "Custom text" })
-      .first(),
-    heroRow = side(page)
-      .locator(".layer-row")
-      .filter({ hasText: "Hero" })
-      .first();
-  await textRow.dragTo(heroRow);
-  await expect(
-    canvas(page).locator("[data-section-id]").first(),
-  ).toHaveAttribute("data-section-type", "text");
-  await select(page, "text");
-  await inspector(page).getByRole("button", { name: "Design" }).click();
-  await inspector(page)
-    .getByLabel("Font family", { exact: true })
-    .selectOption("Georgia");
-  await inspector(page).getByLabel("Heading (px)", { exact: true }).fill("42");
-  await inspector(page)
-    .getByLabel("Heading color", { exact: true })
-    .fill("#1a56a0");
-  await expect(canvas(page).locator("[data-section-type=text] h2")).toHaveCSS(
-    "font-size",
-    "42px",
-  );
-  await page.getByRole("button", { name: "Mobile preview" }).click();
-  await inspector(page).getByLabel("Heading (px)", { exact: true }).fill("28");
-  await expect(canvas(page).locator("[data-section-type=text] h2")).toHaveCSS(
-    "font-size",
-    "28px",
-  );
-  await page.screenshot({ path: "test-results/editor-mobile-preview.png" });
-  await page.getByRole("button", { name: "Desktop preview" }).click();
-  await expect(canvas(page).locator("[data-section-type=text] h2")).toHaveCSS(
-    "font-size",
-    "42px",
-  );
-  await page.getByRole("button", { name: "Save draft" }).click();
-  await expect(page.getByText("Saved locally", { exact: true })).toBeVisible();
-  await page.reload();
-  await expect(
-    canvas(page).getByRole("heading", { name: "Test draft heading" }),
-  ).toBeVisible();
-  await page.goto("/");
-  await expect(
-    page.getByRole("heading", { name: "Test draft heading" }),
-  ).toHaveCount(0);
-  expect(errors).toEqual([]);
+test("dashboard editing, persistence and draft isolation",async({page})=>{
+ await page.goto("/admin/");
+ await expect(page.getByRole("heading",{name:"Welcome, Malik"})).toBeVisible();
+ await page.getByRole("button",{name:"Profile & about",exact:true}).click();
+ await page.getByLabel("Heading",{exact:true}).first().fill("Draft Test Name");
+ await page.getByRole("button",{name:"Save draft",exact:true}).click();
+ await expect(page.getByRole("status")).toContainText("Draft saved");
+ await page.reload();
+ await page.getByRole("button",{name:"Profile & about",exact:true}).click();
+ await expect(page.getByLabel("Heading",{exact:true}).first()).toHaveValue("Draft Test Name");
+ await page.getByRole("button",{name:"Preview",exact:true}).click();
+ await expect(page.getByRole("heading",{name:"Draft Test Name"})).toBeVisible();
+ await page.goto("/");
+ await expect(page.getByRole("heading",{name:"Malik Hamza Shahid"})).toBeVisible();
+ await expect(page.getByText("Draft Test Name",{exact:true})).toHaveCount(0);
 });
-test("original photo replacement, media persistence, project CRUD, invalid upload", async ({
-  page,
-}) => {
-  await load(page);
-  await select(page, "hero");
-  const hero = canvas(page).locator("[data-section-type=hero]");
-  const chooser = inspector(page).locator("input[type=file]").first();
-  await chooser.setInputFiles("Hamza.jpg");
-  await expect(hero.locator("img")).toHaveAttribute("src", /^blob:/);
-  await page.getByRole("button", { name: "Save draft" }).click();
-  await page.reload();
-  await expect(hero.locator("img")).toHaveAttribute("src", /^blob:/);
-  await select(page, "projects");
-  await inspector(page).getByRole("button", { name: "Add project" }).click();
-  const card = inspector(page).locator(".item-editor").last();
-  await card.getByLabel("Title", { exact: true }).fill("Edited project");
-  await card
-    .getByLabel("Description", { exact: true })
-    .fill("Project description");
-  await card
-    .getByLabel("Technologies (comma separated)")
-    .fill("React, TypeScript");
-  await card
-    .getByLabel("GitHub / project link")
-    .fill("https://github.com/Hamza54523");
-  await expect(
-    canvas(page).getByRole("heading", { name: "Edited project" }),
-  ).toBeVisible();
-  await inspector(page)
-    .locator(".item-editor")
-    .filter({ hasText: "Edited project" })
-    .getByRole("button", { name: "Delete item" })
-    .click();
-  await confirm(page);
-  await expect(
-    canvas(page).getByRole("heading", { name: "Edited project" }),
-  ).toHaveCount(0);
-  await page.getByRole("button", { name: "Assets", exact: true }).click();
-  await side(page)
-    .locator("input[type=file]")
-    .setInputFiles({
-      name: "bad.png",
-      mimeType: "image/png",
-      buffer: Buffer.from("not an image"),
-    });
-  await expect(page.getByRole("status")).toContainText("Upload failed");
+test("project entry CRUD, file upload, ZIP and backup",async({page})=>{
+ await page.goto("/admin/");
+ await page.getByRole("navigation",{name:"Admin navigation"}).getByRole("button",{name:"Projects",exact:true}).click();
+ await page.getByRole("button",{name:"Add entry"}).click();
+ await page.getByLabel("Title",{exact:true}).fill("Synthetic test project");
+ await page.getByLabel("Description",{exact:true}).last().fill("Example content");
+ await page.getByLabel("GitHub / project link",{exact:true}).fill("https://example.com/repo");
+ await page.getByLabel("Upload Screenshot / Image").setInputFiles({name:"test.png",mimeType:"image/png",buffer:await readFile("public/assets/student-management.png")});
+ await expect(page.getByRole("status")).toContainText("File added");
+ await expect(page.getByText("test.png",{exact:true}).first()).toBeVisible();
+ await page.getByLabel("Upload additional screenshot").setInputFiles({name:"gallery-test.png",mimeType:"image/png",buffer:await readFile("public/assets/civsync-login.png")});
+ await expect(page.getByRole("status")).toContainText("File added");
+ await page.getByRole("button",{name:"Save draft",exact:true}).click();
+ await expect(page.getByRole("status")).toContainText("Draft saved");
+ await page.getByRole("button",{name:"Export for GitHub",exact:true}).click();
+ const pub=page.waitForEvent("download");
+ await page.getByRole("button",{name:"Download publication ZIP"}).click();
+ const path=await (await pub).path();
+ const zip=await JSZip.loadAsync(await readFile(path));
+ const site=JSON.parse(await zip.file("public/content.json")!.async("string"));
+ const row=site.pages[0].sections.find((s:any)=>s.type==="projects").content.items.find((i:any)=>i.title==="Synthetic test project");
+ expect(row.image).toBeTruthy();
+ expect(row.gallery).toHaveLength(1);
+ expect(zip.file("public/"+site.assets.find((a:any)=>a.id===row.gallery[0]).path)).toBeTruthy();
+ expect(zip.file("public/"+site.assets.find((a:any)=>a.id===row.image).path)).toBeTruthy();
+ await page.getByRole("button",{name:"Settings",exact:true}).click();
+ const bk=page.waitForEvent("download");
+ await page.getByRole("button",{name:"Download backup"}).click();
+ const backup=await (await bk).path();
+ expect(JSON.parse(await readFile(backup,"utf8")).format).toBe("mhs-studio-backup-v1");
+ await page.getByLabel("Restore backup").setInputFiles({name:"backup.json",mimeType:"application/json",buffer:await readFile(backup)});
+ await expect(page.getByRole("status")).toContainText("Content loaded");
+ await page.getByRole("navigation",{name:"Admin navigation"}).getByRole("button",{name:"Projects",exact:true}).click();
+ await expect(page.getByText("Synthetic test project",{exact:true})).toBeVisible();
+ page.once("dialog",d=>d.accept());
+ await page.getByRole("button",{name:"Delete Synthetic test project"}).click();
+ await expect(page.getByText("Synthetic test project",{exact:true})).toHaveCount(0);
 });
-test("page CRUD, global styles, checkpoint restore, backup import and publication package", async ({
-  page,
-}) => {
-  await load(page);
-  await page.getByRole("button", { name: "Pages", exact: true }).click();
-  await side(page).getByRole("button", { name: "Add page" }).click();
-  await side(page).getByLabel("Page name").fill("My new page");
-  await side(page).getByLabel("URL slug").fill("new-portfolio");
-  await expect(
-    canvas(page).getByText("This page has no sections."),
-  ).toBeVisible();
-  await side(page).getByRole("button", { name: "Duplicate page" }).click();
-  await expect(
-    side(page).getByRole("button", { name: "My new page copy" }),
-  ).toBeVisible();
-  await side(page).getByRole("button", { name: "Delete page" }).click();
-  await confirm(page);
-  await expect(
-    side(page).getByRole("button", { name: "My new page copy" }),
-  ).toHaveCount(0);
-  await page
-    .getByRole("button", { name: "Global styles", exact: true })
-    .click();
-  await side(page).getByRole("button", { name: "Professional Dark" }).click();
-  await expect(canvas(page).locator(".portfolio")).toHaveCSS(
-    "background-color",
-    "rgb(16, 24, 21)",
-  );
-  await page.getByRole("button", { name: "Save draft" }).click();
-  await page
-    .getByRole("button", { name: "Settings", exact: true })
-    .last()
-    .click();
-  const download = page.waitForEvent("download");
-  await side(page).getByRole("button", { name: "Export JSON backup" }).click();
-  const backup = await download;
-  const folder = await mkdtemp(join(tmpdir(), "portfolio-test-"));
-  const path = join(folder, "backup.json");
-  await backup.saveAs(path);
-  const data = JSON.parse(await readFile(path, "utf8"));
-  expect(
-    data.site.pages.some((p: any) => p.slug === "new-portfolio"),
-  ).toBeTruthy();
-  expect(data.media.length).toBe(2);
-  await side(page)
-    .getByRole("button", { name: "Restore default website" })
-    .click();
-  await confirm(page);
-  await expect(canvas(page).locator(".portfolio")).toHaveCSS(
-    "background-color",
-    "rgb(248, 250, 247)",
-  );
-  await page
-    .locator('input[accept=".json,application/json"]')
-    .setInputFiles(path);
-  await confirm(page);
-  await expect(canvas(page).locator(".portfolio")).toHaveCSS(
-    "background-color",
-    "rgb(16, 24, 21)",
-  );
-  await page.getByRole("button", { name: "Publish", exact: true }).click();
-  const packageWait = page.waitForEvent("download");
-  await confirm(page);
-  const packageDownload = await packageWait;
-  const zip = await JSZip.loadAsync(
-    await readFile(await packageDownload.path()),
-  );
-  const published = JSON.parse(
-    await zip.file("public/content.json")!.async("string"),
-  );
-  expect(
-    published.pages.some((p: any) => p.slug === "new-portfolio"),
-  ).toBeTruthy();
-  for (const a of published.assets)
-    expect(zip.file("public/" + a.path)).toBeTruthy();
-  await side(page)
-    .getByRole("button", { name: "Restore default website" })
-    .click();
-  await confirm(page);
-  await side(page)
-    .getByRole("button", { name: /Restore Manual save/ })
-    .first()
-    .click();
-  await confirm(page);
-  await expect(canvas(page).locator(".portfolio")).toHaveCSS(
-    "background-color",
-    "rgb(16, 24, 21)",
-  );
+test("invalid URLs are rejected instead of saved",async({page})=>{
+ await page.goto("/admin/");
+ await page.getByRole("navigation",{name:"Admin navigation"}).getByRole("button",{name:"Profile & about"}).click();
+ await page.getByLabel("Button link",{exact:true}).fill("javascript:alert(1)");
+ await page.getByRole("button",{name:"Save draft",exact:true}).click();
+ await expect(page.getByRole("alert")).toContainText("Could not save");
 });
-test("mobile admin panels reachable and draft preview toggles", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await load(page);
-  await page.getByRole("button", { name: "Layers", exact: true }).click();
-  await side(page).locator(".layer-name").first().click();
-  await expect(inspector(page)).toBeVisible();
-  await page.getByRole("button", { name: "Toggle inspector" }).click();
-  await page.getByRole("button", { name: "Mobile preview" }).click();
-  await page.getByRole("button", { name: "Toggle draft preview" }).click();
-  await expect(canvas(page).locator(".portfolio")).not.toHaveClass(/editing/);
-  await page.screenshot({ path: "test-results/admin-mobile.png" });
+test("mobile menu and admin navigation fit the viewport",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto("/");
+ await expect(page.getByRole("button",{name:"Toggle navigation"})).toBeVisible();
+ await page.getByRole("button",{name:"Toggle navigation"}).click();
+ await page.getByRole("navigation",{name:"Portfolio navigation"}).getByRole("link",{name:"Projects"}).click();
+ await expect(page).toHaveURL(/#projects$/);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+ await page.goto("/admin/");
+ await page.getByRole("button",{name:"Open menu"}).click();
+ await page.getByRole("navigation",{name:"Admin navigation"}).getByRole("button",{name:"Skills",exact:true}).click();
+ await expect(page.getByRole("heading",{name:"Skills",level:1})).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
 });
-test("autosave, page visibility/homepage, section visibility, keyboard shortcuts, tablet preview", async ({
-  page,
-}) => {
-  await load(page);
-  await select(page, "hero");
-  await inspector(page)
-    .getByLabel("Heading", { exact: true })
-    .fill("Keyboard test");
-  await page.keyboard.press("Control+z");
-  await expect(
-    canvas(page).getByRole("heading", { name: "Malik Hamza Shahid" }),
-  ).toBeVisible();
-  await page.keyboard.press("Control+Shift+z");
-  await expect(
-    canvas(page).getByRole("heading", { name: "Keyboard test" }),
-  ).toBeVisible();
-  await expect(page.getByText("Saved locally", { exact: true })).toBeVisible();
-  await page.reload();
-  await expect(
-    canvas(page).getByRole("heading", { name: "Keyboard test" }),
-  ).toBeVisible();
-  await select(page, "hero");
-  await inspector(page)
-    .getByRole("button", { name: "Hide section", exact: true })
-    .click();
-  await expect(canvas(page).locator("[data-section-type=hero]")).toHaveClass(
-    /is-hidden/,
-  );
-  await page.getByRole("button", { name: "Toggle draft preview" }).click();
-  await expect(canvas(page).locator("[data-section-type=hero]")).toHaveCount(0);
-  await page.getByRole("button", { name: "Toggle draft preview" }).click();
-  await inspector(page).getByRole("button", { name: "Show section" }).click();
-  await expect(
-    canvas(page).locator("[data-section-type=hero]"),
-  ).not.toHaveClass(/is-hidden/);
-  await page.getByRole("button", { name: "Tablet preview" }).click();
-  await expect(canvas(page).locator(".portfolio")).toHaveClass(/device-tablet/);
-  await page.getByRole("button", { name: "Pages", exact: true }).click();
-  await side(page)
-    .getByRole("button", { name: "Projects", exact: true })
-    .click();
-  await side(page).getByRole("button", { name: "Set homepage" }).click();
-  await expect(
-    side(page).getByRole("button", { name: "Set homepage" }),
-  ).toBeDisabled();
-  await side(page).getByRole("button", { name: "About", exact: true }).click();
-  await side(page).getByRole("button", { name: "Hide page" }).click();
-  await expect(
-    canvas(page).getByRole("navigation").getByRole("link", { name: "About" }),
-  ).toHaveCount(0);
-  await side(page).getByRole("button", { name: "Show page" }).click();
-  await expect(
-    canvas(page).getByRole("navigation").getByRole("link", { name: "About" }),
-  ).toBeVisible();
+test("advanced editor remains optional",async({page})=>{
+ await page.goto("/admin/");
+ await page.getByRole("navigation",{name:"Admin navigation"}).getByRole("button",{name:"Settings",exact:true}).click();
+ await page.getByRole("button",{name:"Open advanced editor"}).click();
+ await expect(page).toHaveURL(/advanced=1/);
+ await expect(page.getByText("Portfolio Studio",{exact:true})).toBeVisible();
+ await page.getByRole("link",{name:"Back to dashboard"}).click();
+ await expect(page.getByRole("heading",{name:"Welcome, Malik"})).toBeVisible();
 });

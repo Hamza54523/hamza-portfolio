@@ -9,6 +9,7 @@ import {
   Menu,
   X,
   GripVertical,
+  Smartphone, Building2, Code2,
 } from "lucide-react";
 import {
   Device,
@@ -125,9 +126,9 @@ export function Portfolio({
     if (!ref.current || forced) return;
     const observer = new ResizeObserver(([e]) =>
       setAuto(
-        e.contentRect.width < 620
+        e.contentRect.width < 740
           ? "mobile"
-          : e.contentRect.width < 920
+          : e.contentRect.width < 1050
             ? "tablet"
             : "desktop",
       ),
@@ -149,6 +150,9 @@ export function Portfolio({
     "--p-space": t.spacing,
     "--p-font": font(t.fontFamily),
   } as CSSProperties;
+  const visible = page.sections.filter((s) => !s.hidden);
+  const navKinds = ["about", "education", "skills", "projects", "certifications", "resume", "contact"];
+  const anchor = (s: Section) => page.sections.find(x => x.type === s.type)?.id === s.id ? s.type : s.id;
   const go = (p: Page, e: MouseEvent) => {
     if (onPage) {
       e.preventDefault();
@@ -187,18 +191,15 @@ export function Portfolio({
           {menu ? <X size={20} /> : <Menu size={20} />}
         </button>
         <nav className={menu ? "open" : ""} aria-label="Portfolio navigation">
-          {site.pages
-            .filter((p) => !p.hidden)
-            .map((p) => (
-              <a
-                className={p.id === page.id ? "active" : ""}
-                key={p.id}
-                href={sitePath(p.id === site.homepage ? "" : p.slug)}
-                onClick={(e) => go(p, e)}
-              >
-                {p.name}
-              </a>
-            ))}
+          {visible.filter((s) => navKinds.includes(s.type)).map((s) => (
+            <a key={s.id} href={"#" + anchor(s)} onClick={(e) => {
+              setMenu(false);
+              if (onSelect) { e.preventDefault(); onSelect({ sectionId: s.id }); }
+            }}>{s.type === "resume" ? "Resume" : s.type.charAt(0).toUpperCase() + s.type.slice(1)}</a>
+          ))}
+          {site.pages.filter(p => !p.hidden && p.id !== page.id).map(p => (
+            <a key={p.id} href={sitePath(p.id === site.homepage ? "" : p.slug)} onClick={(e) => go(p,e)}>{p.name}</a>
+          ))}
         </nav>
       </header>
       <main className="p-main">
@@ -287,7 +288,7 @@ export function Portfolio({
                     target={onSelect ? undefined : "_blank"}
                     rel="noreferrer"
                   >
-                    View link <ArrowUpRight size={14} />
+                    {s.type === "projects" ? "View repository" : "View link"} <ArrowUpRight size={14} />
                   </a>
                 )}
                 {i.demo && (
@@ -297,7 +298,7 @@ export function Portfolio({
                     target={onSelect ? undefined : "_blank"}
                     rel="noreferrer"
                   >
-                    Live demo <ExternalLink size={14} />
+                    {i.demo.includes("github.com/") && i.demo.includes("/actions/runs/") ? "Workflow run" : "Live demo"} <ExternalLink size={14} />
                   </a>
                 )}
               </div>
@@ -312,13 +313,13 @@ export function Portfolio({
                   >
                     {i.image && (
                       <div className="p-card-image">
-                        {image(i.image, i.title, "item", i.id)}
+                        {s.type === "projects" && !onSelect && urls[i.image] ? <a href={urls[i.image]} target="_blank" rel="noreferrer" aria-label={"Open screenshot of " + i.title}>{image(i.image, i.title, "item", i.id)}</a> : image(i.image, i.title, "item", i.id)}
                       </div>
                     )}
                     {s.type === "projects" && !i.image && (
                       <div className="p-project-number">
-                        <span>0{idx + 1}</span>
-                        <ArrowUpRight size={22} />
+                        <div className="p-project-placeholder"><span>{i.tags.toLowerCase().includes("flutter") ? <Smartphone size={36}/> : i.tags.toLowerCase().includes("php") ? <Building2 size={36}/> : <Code2 size={36}/>}</span><small>{i.tags.toLowerCase().includes("flutter") ? "Mobile project" : i.tags.toLowerCase().includes("php") ? "Web application" : "Software project"}</small></div>
+                        <span className="p-project-index">{String(idx+1).padStart(2,"0")}</span>
                       </div>
                     )}
                     {i.subtitle && (
@@ -327,6 +328,7 @@ export function Portfolio({
                     {i.title && <h3>{i.title}</h3>}
                     {i.body && <p>{i.body}</p>}
                     {tags(i.tags)}
+                    {s.type==="projects" && i.gallery.length>0 && <div className="p-project-gallery" aria-label="Additional project screenshots">{i.gallery.filter(id=>urls[id]).map((id,j)=><a key={id+j} href={urls[id]} target="_blank" rel="noreferrer" onClick={hit("item",i.id)} aria-label={"Open additional screenshot "+(j+1)+" of "+i.title}><img loading="lazy" src={urls[id]} alt={"Screenshot "+(j+1)+" of "+i.title}/></a>)}</div>}
                     {links(i)}
                   </article>
                 ))}
@@ -348,7 +350,7 @@ export function Portfolio({
                           {c.eyebrow}
                         </p>
                       )}
-                      <h1 onClick={hit("heading")}>{c.title}</h1>
+                      <h1 onClick={hit("heading")}>{c.title.includes(" ") ? <>{c.title.split(" ")[0]}<br/><span>{c.title.split(" ").slice(1).join(" ")}</span></> : c.title}</h1>
                       <p className="p-body" onClick={hit("body")}>
                         {c.body}
                       </p>
@@ -359,10 +361,7 @@ export function Portfolio({
                     </div>
                     <div className="p-portrait">
                       {image(c.image, c.title || "Profile")}
-                      <div className="p-portrait-line">
-                        <span>{site.title}</span>
-                        <span>Portfolio</span>
-                      </div>
+
                     </div>
                   </div>
                 );
@@ -524,7 +523,7 @@ export function Portfolio({
             return (
               <section
                 key={s.id}
-                id={onSelect ? undefined : s.id}
+                id={onSelect ? undefined : anchor(s)}
                 data-section-id={s.id}
                 data-section-type={s.type}
                 className={

@@ -243,7 +243,7 @@ export async function importJSON(file: File): Promise<Site> {
       for (const st of [s.style, s.responsive.tablet, s.responsive.mobile])
         if (st.backgroundImage)
           st.backgroundImage = map.get(st.backgroundImage)!;
-      for (const i of s.content.items) if (i.image) i.image = map.get(i.image)!;
+      for (const i of s.content.items) {if (i.image) i.image = map.get(i.image)!; i.gallery=i.gallery.map(id=>map.get(id)!); }
     }
   const valid = parseSite(output);
   await put(blobs);

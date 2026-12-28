@@ -879,7 +879,7 @@ export default function Editor({
         onChange={(v) => updateContent(f.key, v)}
       />
     );
-  const updateItem = (id: string, key: keyof Item, v: string) =>
+  const updateItem = (id: string, key: Exclude<keyof Item, "gallery">, v: string) =>
     updateSection((s) => {
       const i = s.content.items.find((i) => i.id === id);
       if (i && key !== "id") i[key] = v;

@@ -82,6 +82,7 @@ const ItemSchema = z
     body: S,
     tags: S,
     image: ID.or(z.literal("")),
+    gallery: z.array(ID).max(12).default([]),
     href: Link,
     demo: Link,
   })
@@ -216,7 +217,7 @@ export const SiteSchema = z
           s.style.backgroundImage,
           s.responsive.tablet.backgroundImage,
           s.responsive.mobile.backgroundImage,
-          ...s.content.items.map((i) => i.image),
+          ...s.content.items.flatMap((i) => [i.image, ...i.gallery]),
         ]) {
           if (id && !assetIds.has(id))
             ctx.addIssue({ code: "custom", message: "Unknown asset: " + id });
@@ -239,6 +240,7 @@ export const item = (v: Partial<Item> = {}): Item => ({
   body: "",
   tags: "",
   image: "",
+  gallery: [],
   href: "",
   demo: "",
   ...v,
@@ -401,7 +403,7 @@ export const refs = (site: Site, id: string) =>
         s.style.backgroundImage,
         s.responsive.tablet.backgroundImage,
         s.responsive.mobile.backgroundImage,
-        ...s.content.items.map((i) => i.image),
+        ...s.content.items.flatMap((i) => [i.image, ...i.gallery]),
       ].includes(id),
     ),
   );

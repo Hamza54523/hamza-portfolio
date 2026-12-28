@@ -4,15 +4,15 @@
   "brand": "MHS",
   "homepage": "b431a085991645ee94645ee977318448",
   "theme": {
-    "primary": "#20534b",
-    "secondary": "#e1eee8",
-    "background": "#f8faf7",
-    "surface": "#ffffff",
-    "text": "#162c26",
-    "muted": "#52635e",
-    "accent": "#a5d5b5",
+    "primary": "#1A56A0",
+    "secondary": "#E8F0FC",
+    "background": "#FFFFFF",
+    "surface": "#FFFFFF",
+    "text": "#14273E",
+    "muted": "#50647D",
+    "accent": "#87B4EE",
     "fontFamily": "Inter",
-    "radius": 16,
+    "radius": 14,
     "spacing": 1,
     "buttonStyle": "solid"
   },
@@ -30,6 +30,41 @@
       "type": "application/pdf",
       "size": 303507,
       "path": "assets/Malik_Hamza_Shahid_CV.pdf"
+    },
+    {
+      "id": "4fdbc7c9f0244d369e33ec64030c2a3a",
+      "name": "civsync-admin.png",
+      "type": "image/png",
+      "size": 74425,
+      "path": "assets/civsync-admin.png"
+    },
+    {
+      "id": "5b28597539424f788b64c6973570f0c2",
+      "name": "civsync-login.png",
+      "type": "image/png",
+      "size": 34136,
+      "path": "assets/civsync-login.png"
+    },
+    {
+      "id": "ff4c2556f7704421be7b1d8d708735f3",
+      "name": "civsync-citizen.png",
+      "type": "image/png",
+      "size": 40029,
+      "path": "assets/civsync-citizen.png"
+    },
+    {
+      "id": "e4fa88337c6448d6885710a1119d30aa",
+      "name": "student-management.png",
+      "type": "image/png",
+      "size": 43881,
+      "path": "assets/student-management.png"
+    },
+    {
+      "id": "3a236302707547298a8adaa075976fcf",
+      "name": "github-actions.png",
+      "type": "image/png",
+      "size": 52278,
+      "path": "assets/github-actions.png"
     }
   ],
   "pages": [
@@ -45,18 +80,21 @@
           "name": "Hero",
           "hidden": false,
           "content": {
-            "eyebrow": "Software engineering portfolio",
+            "eyebrow": "Hello, I'm",
             "title": "Malik Hamza Shahid",
             "body": "Software Engineering student at Riphah International University. Interested in building web and mobile applications that solve real problems.",
             "image": "profile",
             "file": "",
-            "buttonLabel": "Explore my projects",
-            "buttonHref": "/projects",
+            "buttonLabel": "View my projects",
+            "buttonHref": "#projects",
             "secondaryLabel": "Get in touch",
-            "secondaryHref": "/contact",
+            "secondaryHref": "#contact",
             "items": []
           },
-          "style": {},
+          "style": {
+            "imageRadius": 50,
+            "imagePosition": "right"
+          },
           "responsive": {
             "tablet": {},
             "mobile": {}
@@ -69,7 +107,7 @@
           "hidden": false,
           "content": {
             "eyebrow": "My background",
-            "title": "A developer in progress",
+            "title": "About me",
             "body": "I'm a Software Engineering student at Riphah International University, Islamabad (I-14 Campus). I enjoy turning ideas into practical applications, exploring new technologies, and working collaboratively on software projects.",
             "image": "",
             "file": "",
@@ -86,7 +124,8 @@
                 "tags": "",
                 "image": "",
                 "href": "",
-                "demo": ""
+                "demo": "",
+                "gallery": []
               },
               {
                 "id": "d997ffe539ca4febb293b93c54cc081c",
@@ -96,7 +135,8 @@
                 "tags": "",
                 "image": "",
                 "href": "",
-                "demo": ""
+                "demo": "",
+                "gallery": []
               },
               {
                 "id": "b80a18dbdac7498b93388c8f8f68691a",
@@ -106,7 +146,43 @@
                 "tags": "",
                 "image": "",
                 "href": "",
-                "demo": ""
+                "demo": "",
+                "gallery": []
+              }
+            ]
+          },
+          "style": {},
+          "responsive": {
+            "tablet": {},
+            "mobile": {}
+          }
+        },
+        {
+          "id": "cd094e65a2c449ce8e938dc4084276a2",
+          "type": "education",
+          "name": "Education",
+          "hidden": false,
+          "content": {
+            "eyebrow": "Education",
+            "title": "Education",
+            "body": "",
+            "image": "",
+            "file": "",
+            "buttonLabel": "",
+            "buttonHref": "",
+            "secondaryLabel": "",
+            "secondaryHref": "",
+            "items": [
+              {
+                "id": "0aa72b293dee4f28923ac1f9d4d8f9c5",
+                "title": "BS Software Engineering",
+                "subtitle": "Riphah International University, I-14",
+                "body": "Relevant coursework: OOP, Data Structures, Web Engineering, Database Systems, Computer Networks and Mobile App Development.",
+                "tags": "",
+                "image": "",
+                "href": "",
+                "demo": "",
+                "gallery": []
               }
             ]
           },
@@ -123,7 +199,7 @@
           "hidden": false,
           "content": {
             "eyebrow": "Technical toolkit",
-            "title": "Skills & technologies",
+            "title": "Technical skills",
             "body": "",
             "image": "",
             "file": "",
@@ -140,7 +216,8 @@
                 "tags": "C++, Java, PHP, Dart, JavaScript",
                 "image": "",
                 "href": "",
-                "demo": ""
+                "demo": "",
+                "gallery": []
               },
               {
                 "id": "899259c28d82481096861690a2a0170f",
@@ -150,7 +227,8 @@
                 "tags": "HTML5, CSS3, JavaScript, PHP, MySQL",
                 "image": "",
                 "href": "",
-                "demo": ""
+                "demo": "",
+                "gallery": []
               },
               {
                 "id": "ad09806dedf943cdaa2be250de2d7feb",
@@ -160,7 +238,8 @@
                 "tags": "Flutter, Android Studio, Firebase, Dart",
                 "image": "",
                 "href": "",
-                "demo": ""
+                "demo": "",
+                "gallery": []
               },
               {
                 "id": "d5693c497dc449cebb81c8d39ee332db",
@@ -170,7 +249,8 @@
                 "tags": "Git, GitHub, VS Code, XAMPP, Linux",
                 "image": "",
                 "href": "",
-                "demo": ""
+                "demo": "",
+                "gallery": []
               }
             ]
           },
@@ -188,7 +268,7 @@
           "content": {
             "eyebrow": "Selected work",
             "title": "Projects",
-            "body": "A selection of academic and personal software projects.",
+            "body": "Selected full-stack, mobile and DevOps work. Open the screenshots to inspect tested local builds and the verified workflow run.",
             "image": "",
             "file": "",
             "buttonLabel": "",
@@ -197,314 +277,73 @@
             "secondaryHref": "",
             "items": [
               {
-                "id": "5d978906d919476b8382473e1194fe35",
-                "title": "Food Ordering App",
-                "subtitle": "Mobile application",
-                "body": "A Flutter mobile application for browsing food, managing a cart and placing orders, using Firebase for real-time data.",
-                "tags": "Flutter, Dart, Firebase, Android",
+                "id": "c023f86f2a15454eb6c8ffdfe3afa8bb",
+                "title": "CivSync: Civic Issue Reporting",
+                "subtitle": "Team project · Full-stack & DevOps",
+                "body": "Team-built civic reporting MVP with role-based dashboards, issue reporting, history and administration. The repository includes containerization and CI/CD. Screenshots are from a local demo using synthetic data.",
+                "tags": "React, TypeScript, Django, PostgreSQL, Docker, Kubernetes, GitHub Actions",
+                "image": "4fdbc7c9f0244d369e33ec64030c2a3a",
+                "gallery": [
+                  "5b28597539424f788b64c6973570f0c2",
+                  "ff4c2556f7704421be7b1d8d708735f3"
+                ],
+                "href": "https://github.com/Hamza54523/civsync-devops",
+                "demo": ""
+              },
+              {
+                "id": "44350dacbd8942b3a16aa1249f4ab195",
+                "title": "Student Management System",
+                "subtitle": "React project · Tested locally",
+                "body": "React application for managing student records, searching by name or roll number and calculating grades. Tested locally by adding a demo record; uses in-memory data.",
+                "tags": "React, JavaScript, CSS",
+                "image": "e4fa88337c6448d6885710a1119d30aa",
+                "gallery": [],
+                "href": "https://github.com/Hamza54523/student-management",
+                "demo": ""
+              },
+              {
+                "id": "1221247005a64a1dbc2c176c70ffb192",
+                "title": "GitHub Actions CI/CD Lab",
+                "subtitle": "DevOps coursework · Successful workflow runs",
+                "body": "DevOps coursework with manual and cron triggers, multi-OS and Python matrices, PostgreSQL service tests and a custom JavaScript action. The linked Module 7 run succeeded.",
+                "tags": "GitHub Actions, YAML, Python, PostgreSQL, JavaScript",
+                "image": "3a236302707547298a8adaa075976fcf",
+                "gallery": [],
+                "href": "https://github.com/Hamza54523/github-actions-course",
+                "demo": "https://github.com/Hamza54523/github-actions-course/actions/runs/39471029839"
+              },
+              {
+                "id": "3b543612c424404a962aa9d682dc9123",
+                "title": "FoodExpress: Food Ordering App",
+                "subtitle": "Mobile semester project · Source reviewed",
+                "body": "Flutter semester project for browsing food, managing a cart and placing orders, with Firebase authentication and admin screens.",
+                "tags": "Flutter, Dart, Firebase Auth, Cloud Firestore, Provider",
                 "image": "",
+                "gallery": [],
                 "href": "https://github.com/Hamza54523/food_ordering_app",
+                "demo": ""
+              },
+              {
+                "id": "04f71f646a5e407ab6c7ca7933902d22",
+                "title": "SmartTracker: Activity Tracking Prototype",
+                "subtitle": "Mobile prototype · Source reviewed",
+                "body": "Flutter activity tracker prototype with GPS and maps, photos, activity history and a REST API client. Source reviewed; device and API behavior not verified.",
+                "tags": "Flutter, Dart, Google Maps, Geolocator, Provider, REST",
+                "image": "",
+                "gallery": [],
+                "href": "https://github.com/Hamza54523/smart_tracker-app",
                 "demo": ""
               },
               {
                 "id": "8b9650c5a8ce4d898f1c1fab494812ea",
                 "title": "Property Hub",
-                "subtitle": "Web application",
+                "subtitle": "Existing portfolio project",
                 "body": "Property listing and management application with authentication, listing management and search/filter functionality.",
                 "tags": "PHP, HTML5, CSS3, MySQL",
                 "image": "",
-                "href": "https://github.com/Hamza54523",
-                "demo": ""
-              },
-              {
-                "id": "e54e7df200dd46b3951285fb5359143b",
-                "title": "Semester Projects",
-                "subtitle": "Academic projects",
-                "body": "Academic projects covering data structures, object-oriented programming and algorithms.",
-                "tags": "C++, Java, GitHub",
-                "image": "",
-                "href": "https://github.com/Hamza54523",
-                "demo": ""
-              }
-            ]
-          },
-          "style": {},
-          "responsive": {
-            "tablet": {},
-            "mobile": {}
-          }
-        },
-        {
-          "id": "d75715074c0f499cb826c06cdb53f67f",
-          "type": "resume",
-          "name": "Resume / CV",
-          "hidden": false,
-          "content": {
-            "eyebrow": "Resume",
-            "title": "View my CV",
-            "body": "Download the original CV for more information about my academic background, experience and projects.",
-            "image": "",
-            "file": "cv",
-            "buttonLabel": "Download CV",
-            "buttonHref": "",
-            "secondaryLabel": "",
-            "secondaryHref": "",
-            "items": []
-          },
-          "style": {},
-          "responsive": {
-            "tablet": {},
-            "mobile": {}
-          }
-        },
-        {
-          "id": "e1a941b763f44b21ab0b9af3d279b90e",
-          "type": "contact",
-          "name": "Contact",
-          "hidden": false,
-          "content": {
-            "eyebrow": "Get in touch",
-            "title": "Let's connect",
-            "body": "Have a project, internship opportunity, or question? I would love to hear from you.",
-            "image": "",
-            "file": "",
-            "buttonLabel": "",
-            "buttonHref": "",
-            "secondaryLabel": "",
-            "secondaryHref": "",
-            "items": [
-              {
-                "id": "543bc040748a449f93ef697166a683f1",
-                "title": "Email",
-                "subtitle": "hamzashahidmalik08@gmail.com",
-                "body": "",
-                "tags": "",
-                "image": "",
-                "href": "mailto:hamzashahidmalik08@gmail.com",
-                "demo": ""
-              },
-              {
-                "id": "231528fef9b044e998f99d4ce330e113",
-                "title": "Phone",
-                "subtitle": "03425432088",
-                "body": "",
-                "tags": "",
-                "image": "",
-                "href": "tel:03425432088",
-                "demo": ""
-              },
-              {
-                "id": "6380516176284d308d2876d1130f5261",
-                "title": "Location",
-                "subtitle": "Chakwal, Pakistan",
-                "body": "",
-                "tags": "",
-                "image": "",
                 "href": "",
-                "demo": ""
-              },
-              {
-                "id": "089157f7ecf146b6bc485d25c6f12bb4",
-                "title": "LinkedIn",
-                "subtitle": "hamza-shahid-se54523",
-                "body": "",
-                "tags": "",
-                "image": "",
-                "href": "https://www.linkedin.com/in/hamza-shahid-se54523",
-                "demo": ""
-              },
-              {
-                "id": "8e1c264aab5c4ac38bb0619b261095ca",
-                "title": "GitHub",
-                "subtitle": "Hamza54523",
-                "body": "",
-                "tags": "",
-                "image": "",
-                "href": "https://github.com/Hamza54523",
-                "demo": ""
-              }
-            ]
-          },
-          "style": {},
-          "responsive": {
-            "tablet": {},
-            "mobile": {}
-          }
-        },
-        {
-          "id": "5a216c76bf52440dbccae7ca5f0d58f9",
-          "type": "footer",
-          "name": "Footer",
-          "hidden": false,
-          "content": {
-            "eyebrow": "",
-            "title": "Malik Hamza Shahid",
-            "body": "Software Engineering portfolio",
-            "image": "",
-            "file": "",
-            "buttonLabel": "",
-            "buttonHref": "",
-            "secondaryLabel": "",
-            "secondaryHref": "",
-            "items": []
-          },
-          "style": {},
-          "responsive": {
-            "tablet": {},
-            "mobile": {}
-          }
-        }
-      ]
-    },
-    {
-      "id": "1a109e13d0a8430ba9e52efd27a8f447",
-      "name": "About",
-      "slug": "about",
-      "hidden": false,
-      "sections": [
-        {
-          "id": "09a37824779e4dd18ee9daf4f67e0363",
-          "type": "about",
-          "name": "About",
-          "hidden": false,
-          "content": {
-            "eyebrow": "My background",
-            "title": "A developer in progress",
-            "body": "I'm a Software Engineering student at Riphah International University, Islamabad (I-14 Campus). I enjoy turning ideas into practical applications, exploring new technologies, and working collaboratively on software projects.",
-            "image": "",
-            "file": "",
-            "buttonLabel": "",
-            "buttonHref": "",
-            "secondaryLabel": "",
-            "secondaryHref": "",
-            "items": [
-              {
-                "id": "1ce16d9b256f4074ac27ab699a233c11",
-                "title": "University",
-                "subtitle": "Riphah International University, I-14",
-                "body": "",
-                "tags": "",
-                "image": "",
-                "href": "",
-                "demo": ""
-              },
-              {
-                "id": "7c44576da15d4ce3b01529db7c098ebf",
-                "title": "Program",
-                "subtitle": "BS Software Engineering",
-                "body": "",
-                "tags": "",
-                "image": "",
-                "href": "",
-                "demo": ""
-              },
-              {
-                "id": "0b7512e69f8c44bfa84862a296e8528e",
-                "title": "Location",
-                "subtitle": "Chakwal, Pakistan",
-                "body": "",
-                "tags": "",
-                "image": "",
-                "href": "",
-                "demo": ""
-              }
-            ]
-          },
-          "style": {},
-          "responsive": {
-            "tablet": {},
-            "mobile": {}
-          }
-        },
-        {
-          "id": "cd094e65a2c449ce8e938dc4084276a2",
-          "type": "education",
-          "name": "Education",
-          "hidden": false,
-          "content": {
-            "eyebrow": "Education",
-            "title": "Academic journey",
-            "body": "",
-            "image": "",
-            "file": "",
-            "buttonLabel": "",
-            "buttonHref": "",
-            "secondaryLabel": "",
-            "secondaryHref": "",
-            "items": [
-              {
-                "id": "0aa72b293dee4f28923ac1f9d4d8f9c5",
-                "title": "BS Software Engineering",
-                "subtitle": "Riphah International University, I-14",
-                "body": "Relevant coursework: OOP, Data Structures, Web Engineering, Database Systems, Computer Networks and Mobile App Development.",
-                "tags": "",
-                "image": "",
-                "href": "",
-                "demo": ""
-              }
-            ]
-          },
-          "style": {},
-          "responsive": {
-            "tablet": {},
-            "mobile": {}
-          }
-        },
-        {
-          "id": "daef50b19ef5496ca822fba8427a44ee",
-          "type": "skills",
-          "name": "Skills",
-          "hidden": false,
-          "content": {
-            "eyebrow": "Technical toolkit",
-            "title": "Skills & technologies",
-            "body": "",
-            "image": "",
-            "file": "",
-            "buttonLabel": "",
-            "buttonHref": "",
-            "secondaryLabel": "",
-            "secondaryHref": "",
-            "items": [
-              {
-                "id": "a5e827ee26c64721872198cfda5f0095",
-                "title": "Programming languages",
-                "subtitle": "",
-                "body": "",
-                "tags": "C++, Java, PHP, Dart, JavaScript",
-                "image": "",
-                "href": "",
-                "demo": ""
-              },
-              {
-                "id": "6929687efe7748e5967ff80d2cbdc31a",
-                "title": "Web development",
-                "subtitle": "",
-                "body": "",
-                "tags": "HTML5, CSS3, JavaScript, PHP, MySQL",
-                "image": "",
-                "href": "",
-                "demo": ""
-              },
-              {
-                "id": "2a46e8d8356a4de58556505b732fd313",
-                "title": "Mobile development",
-                "subtitle": "",
-                "body": "",
-                "tags": "Flutter, Android Studio, Firebase, Dart",
-                "image": "",
-                "href": "",
-                "demo": ""
-              },
-              {
-                "id": "5c0b8118ef8e469c983c38cb4d1767b5",
-                "title": "Tools & platforms",
-                "subtitle": "",
-                "body": "",
-                "tags": "Git, GitHub, VS Code, XAMPP, Linux",
-                "image": "",
-                "href": "",
-                "demo": ""
+                "demo": "",
+                "gallery": []
               }
             ]
           },
@@ -538,7 +377,8 @@
                 "tags": "",
                 "image": "",
                 "href": "",
-                "demo": ""
+                "demo": "",
+                "gallery": []
               },
               {
                 "id": "7c19a8905c8144f9bf243f997eec7c0a",
@@ -548,7 +388,8 @@
                 "tags": "",
                 "image": "",
                 "href": "",
-                "demo": ""
+                "demo": "",
+                "gallery": []
               },
               {
                 "id": "dba9533d2dcc41c08bbf80c92e448003",
@@ -558,7 +399,8 @@
                 "tags": "",
                 "image": "",
                 "href": "",
-                "demo": ""
+                "demo": "",
+                "gallery": []
               },
               {
                 "id": "4c94bd2887674f678862748141c22f58",
@@ -568,7 +410,8 @@
                 "tags": "",
                 "image": "",
                 "href": "",
-                "demo": ""
+                "demo": "",
+                "gallery": []
               },
               {
                 "id": "f66f4b0b82484846a3071f31b4c1ee71",
@@ -578,7 +421,8 @@
                 "tags": "",
                 "image": "",
                 "href": "",
-                "demo": ""
+                "demo": "",
+                "gallery": []
               },
               {
                 "id": "2ad4861f324b40e88bd98c448ebc9ce2",
@@ -588,7 +432,8 @@
                 "tags": "",
                 "image": "",
                 "href": "",
-                "demo": ""
+                "demo": "",
+                "gallery": []
               },
               {
                 "id": "9cb9be8d00fb40899e61bab89df7333a",
@@ -598,7 +443,8 @@
                 "tags": "",
                 "image": "",
                 "href": "",
-                "demo": ""
+                "demo": "",
+                "gallery": []
               }
             ]
           },
@@ -609,14 +455,14 @@
           }
         },
         {
-          "id": "aedbaad0da88495b9c212e23f9b4f5cc",
+          "id": "d75715074c0f499cb826c06cdb53f67f",
           "type": "resume",
           "name": "Resume / CV",
           "hidden": false,
           "content": {
             "eyebrow": "Resume",
-            "title": "View my CV",
-            "body": "Download the original CV for more information about my academic background, experience and projects.",
+            "title": "Download my CV",
+            "body": "Learn more about my academic background, experience and projects in my CV.",
             "image": "",
             "file": "cv",
             "buttonLabel": "Download CV",
@@ -632,129 +478,13 @@
           }
         },
         {
-          "id": "793f13763caa4d88bb5be5309ed2830d",
-          "type": "footer",
-          "name": "Footer",
-          "hidden": false,
-          "content": {
-            "eyebrow": "",
-            "title": "Malik Hamza Shahid",
-            "body": "Software Engineering portfolio",
-            "image": "",
-            "file": "",
-            "buttonLabel": "",
-            "buttonHref": "",
-            "secondaryLabel": "",
-            "secondaryHref": "",
-            "items": []
-          },
-          "style": {},
-          "responsive": {
-            "tablet": {},
-            "mobile": {}
-          }
-        }
-      ]
-    },
-    {
-      "id": "b29b965ca6314a08a36803a24671f272",
-      "name": "Projects",
-      "slug": "projects",
-      "hidden": false,
-      "sections": [
-        {
-          "id": "ecf63eca21af4c18b4ac513534a17681",
-          "type": "projects",
-          "name": "Projects",
-          "hidden": false,
-          "content": {
-            "eyebrow": "Selected work",
-            "title": "Projects",
-            "body": "A selection of academic and personal software projects.",
-            "image": "",
-            "file": "",
-            "buttonLabel": "",
-            "buttonHref": "",
-            "secondaryLabel": "",
-            "secondaryHref": "",
-            "items": [
-              {
-                "id": "8d4c14bc6ae3407a999583be7ada9201",
-                "title": "Food Ordering App",
-                "subtitle": "Mobile application",
-                "body": "A Flutter mobile application for browsing food, managing a cart and placing orders, using Firebase for real-time data.",
-                "tags": "Flutter, Dart, Firebase, Android",
-                "image": "",
-                "href": "https://github.com/Hamza54523/food_ordering_app",
-                "demo": ""
-              },
-              {
-                "id": "59296f605ce643629ed857823c6deed6",
-                "title": "Property Hub",
-                "subtitle": "Web application",
-                "body": "Property listing and management application with authentication, listing management and search/filter functionality.",
-                "tags": "PHP, HTML5, CSS3, MySQL",
-                "image": "",
-                "href": "https://github.com/Hamza54523",
-                "demo": ""
-              },
-              {
-                "id": "6d5e4aae2bcf456d82d4f6c1b896bfa9",
-                "title": "Semester Projects",
-                "subtitle": "Academic projects",
-                "body": "Academic projects covering data structures, object-oriented programming and algorithms.",
-                "tags": "C++, Java, GitHub",
-                "image": "",
-                "href": "https://github.com/Hamza54523",
-                "demo": ""
-              }
-            ]
-          },
-          "style": {},
-          "responsive": {
-            "tablet": {},
-            "mobile": {}
-          }
-        },
-        {
-          "id": "90d6024ddba74691a428fa50f71652d3",
-          "type": "footer",
-          "name": "Footer",
-          "hidden": false,
-          "content": {
-            "eyebrow": "",
-            "title": "Malik Hamza Shahid",
-            "body": "Software Engineering portfolio",
-            "image": "",
-            "file": "",
-            "buttonLabel": "",
-            "buttonHref": "",
-            "secondaryLabel": "",
-            "secondaryHref": "",
-            "items": []
-          },
-          "style": {},
-          "responsive": {
-            "tablet": {},
-            "mobile": {}
-          }
-        }
-      ]
-    },
-    {
-      "id": "855bf7e50e184ad8a15e4e40f7f2ac2b",
-      "name": "Contact",
-      "slug": "contact",
-      "hidden": false,
-      "sections": [
-        {
-          "id": "c11274e7d17e41b6ab1561477a6fb444",
+          "id": "e1a941b763f44b21ab0b9af3d279b90e",
           "type": "contact",
           "name": "Contact",
           "hidden": false,
           "content": {
             "eyebrow": "Get in touch",
-            "title": "Let's connect",
+            "title": "Get in touch",
             "body": "Have a project, internship opportunity, or question? I would love to hear from you.",
             "image": "",
             "file": "",
@@ -764,54 +494,59 @@
             "secondaryHref": "",
             "items": [
               {
-                "id": "72dd7b1787524bd8b281270702b6c695",
+                "id": "543bc040748a449f93ef697166a683f1",
                 "title": "Email",
                 "subtitle": "hamzashahidmalik08@gmail.com",
                 "body": "",
                 "tags": "",
                 "image": "",
                 "href": "mailto:hamzashahidmalik08@gmail.com",
-                "demo": ""
+                "demo": "",
+                "gallery": []
               },
               {
-                "id": "29b5ea51cae9420ab14e24898443f7c4",
+                "id": "231528fef9b044e998f99d4ce330e113",
                 "title": "Phone",
                 "subtitle": "03425432088",
                 "body": "",
                 "tags": "",
                 "image": "",
                 "href": "tel:03425432088",
-                "demo": ""
+                "demo": "",
+                "gallery": []
               },
               {
-                "id": "5cb3857705c9453d8f56b3efe1106b01",
+                "id": "6380516176284d308d2876d1130f5261",
                 "title": "Location",
                 "subtitle": "Chakwal, Pakistan",
                 "body": "",
                 "tags": "",
                 "image": "",
                 "href": "",
-                "demo": ""
+                "demo": "",
+                "gallery": []
               },
               {
-                "id": "d0d8e3882051433ab85111abdbbf531b",
+                "id": "089157f7ecf146b6bc485d25c6f12bb4",
                 "title": "LinkedIn",
                 "subtitle": "hamza-shahid-se54523",
                 "body": "",
                 "tags": "",
                 "image": "",
                 "href": "https://www.linkedin.com/in/hamza-shahid-se54523",
-                "demo": ""
+                "demo": "",
+                "gallery": []
               },
               {
-                "id": "bf5152ba00af4e7abd64aec321cddb31",
+                "id": "8e1c264aab5c4ac38bb0619b261095ca",
                 "title": "GitHub",
                 "subtitle": "Hamza54523",
                 "body": "",
                 "tags": "",
                 "image": "",
                 "href": "https://github.com/Hamza54523",
-                "demo": ""
+                "demo": "",
+                "gallery": []
               }
             ]
           },
@@ -822,7 +557,7 @@
           }
         },
         {
-          "id": "d6725d5d8ee449e1bdcbbbbc1ba166aa",
+          "id": "5a216c76bf52440dbccae7ca5f0d58f9",
           "type": "footer",
           "name": "Footer",
           "hidden": false,
