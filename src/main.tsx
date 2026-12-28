@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { Site, SiteSchema, base, sitePath } from "./model";
 import { useAssetURLs } from "./assets";
 import { Portfolio } from "./Renderer";
+import SimpleEditor from "./SimpleEditor";
 import Editor from "./Editor";
 import "./styles.css";
 async function read(name: string) {
@@ -15,9 +16,19 @@ function Public({ site }: { site: Site }) {
     route = location.pathname.startsWith(base)
       ? location.pathname.slice(base.length).replace(/^\/+|\/+$/g, "")
       : location.pathname.replace(/^\/+|\/+$/g, "");
-  const page = route
-    ? site.pages.find((p) => p.slug === route && !p.hidden)
-    : site.pages.find((p) => p.id === site.homepage);
+  const home = site.pages.find((p) => p.id === site.homepage);
+  const existing = site.pages.find((p) => p.slug === route && !p.hidden);
+  const legacy = ["about", "projects", "contact", "skills", "certifications", "resume", "education"].includes(route);
+  const page = route ? existing || (legacy ? home : undefined) : home;
+  useEffect(() => {
+    if (!existing && legacy && home) {
+      history.replaceState(null, "", sitePath() + "#" + route);
+      requestAnimationFrame(() => document.getElementById(route)?.scrollIntoView());
+    } else if (location.hash) {
+      const id=location.hash.slice(1);
+      requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView());
+    }
+  }, [existing, legacy, home, route]);
   useEffect(() => {
     document.title = page
       ? site.title + " | " + page.name
@@ -55,7 +66,7 @@ function App() {
     };
   }, [admin]);
   useEffect(() => {
-    if (admin) document.title = "Portfolio Studio | Visual Editor";
+    if (admin) document.title = "Portfolio Manager | Admin";
   }, [admin]);
   if (error)
     return (
@@ -72,7 +83,7 @@ function App() {
         <p>Loading portfolio…</p>
       </main>
     );
-  return admin ? <Editor {...data} /> : <Public site={data.published} />;
+  return admin ? (new URLSearchParams(location.search).get("advanced") === "1" ? <><div className="advanced-return"><a href={sitePath("admin")}>← Back to dashboard</a></div><Editor {...data} /></> : <SimpleEditor {...data} />) : <Public site={data.published} />;
 }
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

@@ -7,7 +7,7 @@ export type Field = {
   url?: boolean;
 };
 export type ItemField = {
-  key: keyof Item;
+  key: Exclude<keyof Item, "gallery">;
   label: string;
   multiline?: boolean;
   asset?: "image";
